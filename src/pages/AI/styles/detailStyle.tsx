@@ -1,0 +1,175 @@
+import {StyleSheet, Dimensions} from 'react-native';
+
+const {width, height} = Dimensions.get('window');
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    flexDirection: 'column',
+    backgroundColor: 'white',
+  },
+  bgImg: {
+    width: width,
+    height: 100,
+    // backgroundColor: '#b8dff4',
+    backgroundColor: '#cccccc',
+    // backgroundColor: '#e6e6e6',
+    position: 'absolute',
+    borderBottomLeftRadius: 50,
+    borderBottomRightRadius: 50,
+  },
+  bgTitle: {
+    fontSize: 35,
+    textAlign: 'center',
+    color: 'white',
+    fontWeight: 'bold',
+    fontStyle: 'italic',
+    marginBottom: 8,
+  },
+  menu: {
+    flex: 1,
+    marginTop: 12,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  menuLeft: {
+    justifyContent: 'flex-start',
+    flexDirection: 'row',
+  },
+  backdrop: {
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  },
+  tipContainer: {
+    width: width * 0.85,
+    height: 200,
+    backgroundColor: 'white',
+    borderRadius: 20,
+    marginBottom: 10,
+    paddingHorizontal: 0,
+    flexDirection: 'column',
+  },
+  tipAndStartContainer: {
+    alignItems: 'center',
+    marginTop: 120,
+  },
+  bottom: {
+    flex: 1,
+    paddingTop: 20,
+  },
+  startContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    width: '100%',
+  },
+  startLeft: {
+    flexDirection: 'row',
+    justifyContent: 'flex-start',
+    alignItems: 'center',
+  },
+  cardContainer: {
+    width: width * 0.85,
+    height: 'auto',
+    borderRadius: 15,
+    backgroundColor: 'white',
+    elevation: 5,
+    marginBottom: 20,
+  },
+  cardContent: {
+    flexDirection: 'row',
+    padding: 5,
+  },
+  showImg: {
+    width: 80,
+    height: 80,
+    resizeMode: 'cover',
+    borderRadius: 15,
+  },
+  introduce: {
+    flex: 1,
+    marginLeft: 10,
+  },
+  cardTitle: {
+    fontSize: 20,
+    color: 'black',
+    fontWeight: 'bold',
+    textAlign: 'center',
+    marginBottom: 10,
+  },
+  locationContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginLeft: 11,
+  },
+  locationLabel: {
+    fontWeight: '600',
+    color: 'black',
+    fontStyle: 'italic',
+  },
+  locationText: {
+    flex: 1,
+  },
+  card: {
+    alignItems: 'center',
+  },
+  lineContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginLeft: 30,
+    position: 'relative',
+  },
+  verticalLine: {
+    width: 10,
+    backgroundColor: '#b8dff4',
+    borderRadius: 20,
+    height: 80,
+    marginLeft: 20,
+    marginBottom: 20,
+  },
+  iconContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginLeft: 5,
+    position: 'absolute',
+    left: 7,
+    top: 28,
+  },
+  iconBg: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: 'white',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  transportTime: {
+    fontSize: 16,
+    color: '#8a8a8a',
+    marginLeft: 10,
+  },
+  sureContainer: {
+    width: 80,
+    height: 40,
+    backgroundColor: 'lightblue',
+    borderRadius: 15,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'flex-end',
+    marginTop: 35,
+    marginRight: 15,
+  },
+  tip: {
+    fontSize: 30,
+    fontWeight: 'bold',
+    textAlign: 'center',
+    color: 'blue',
+    fontStyle: 'italic',
+  },
+  tipText: {
+    fontSize: 18,
+    textAlign: 'center',
+    marginTop: 25,
+    color: 'black',
+  },
+});

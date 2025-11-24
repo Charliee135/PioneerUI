@@ -1,0 +1,426 @@
+import {Dimensions, StyleSheet} from 'react-native';
+
+const {width, height} = Dimensions.get('window');
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: 'white',
+  },
+  navBar: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 60,
+    backgroundColor: 'white',
+    zIndex: 10,
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignItems: 'center',
+    borderBottomWidth: 1,
+    borderBottomColor: '#ccc',
+  },
+  navbarText: {
+    fontSize: 16,
+    color: '#007bff',
+    fontWeight: '500',
+  },
+  // navbar: {
+  //   flexDirection: 'row',
+  //   justifyContent: 'space-around',
+  //   borderBottomWidth: 1,
+  //   borderColor: '#ccc',
+  // },
+  // navItem: {
+  //   alignItems: 'center',
+  // },
+  // navText: {
+  //   fontSize: 16,
+  //   color: '#333',
+  // },
+  // activeNavText: {
+  //   color: '#007BFF',
+  // },
+  // activeUnderline: {
+  //   width: '100%',
+  //   height: 2,
+  //   backgroundColor: '#007BFF',
+  //   marginTop: 2,
+  // },
+  bgImg: {
+    width: width,
+    height: height * 0.3,
+    borderBottomLeftRadius: 10,
+    borderBottomRightRadius: 10,
+    overflow: 'hidden',
+  },
+  contentContainer: {
+    backgroundColor: 'white',
+    padding: 16,
+    borderTopLeftRadius: 60,
+    borderTopRightRadius: 60,
+    marginTop: -50,
+    flex: 1,
+  },
+  hotelTitle: {
+    fontSize: 25,
+    color: 'black',
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  editContainer: {
+    flexDirection: 'row',
+    marginTop: 10,
+  },
+  editFirstContainer: {
+    marginTop: 20,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginRight: 20,
+  },
+  editContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginRight: 20,
+    flex: 1,
+  },
+  editContentLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  editText: {
+    color: 'black',
+    marginLeft: 5,
+    fontSize: 16,
+  },
+  starContainer: {
+    flexDirection: 'row',
+    justifyContent: 'flex-end',
+    flex: 1,
+  },
+  locationContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-around',
+    flex: 1,
+  },
+  ratingText: {
+    fontSize: 22,
+    color: 'black',
+    fontWeight: '500',
+    marginRight: 10,
+  },
+  addressText: {
+    marginLeft: 15,
+    fontSize: 17,
+    flex: 1,
+  },
+  cardContainer: {
+    borderWidth: 1.5,
+    borderColor: '#cccccc',
+    backgroundColor: '#fff',
+    borderRadius: 8,
+    padding: 10,
+    marginVertical: 10,
+    marginHorizontal: 15,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  cardContent: {
+    flexDirection: 'row',
+  },
+  hotelImg: {
+    marginRight: 10,
+  },
+  image: {
+    width: 140,
+    height: 110,
+    borderRadius: 8,
+  },
+  roomInfo: {
+    flex: 1,
+    justifyContent: 'space-between',
+  },
+  roomTypeText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 5,
+  },
+  roomDetailsText: {
+    fontSize: 14,
+    color: '#666',
+    marginBottom: 5,
+  },
+  freeCancellationText: {
+    fontSize: 12,
+    color: '#999',
+    marginBottom: 10,
+  },
+  priceContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+  },
+  priceText: {
+    marginRight: 20,
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: 'blue',
+  },
+  bookingButton: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#007AFF',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    backgroundColor: '#E0E0E0',
+    borderRadius: 5,
+  },
+  serviceContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    width: '33%',
+    marginVertical: 5,
+  },
+  checkIcon: {
+    width: 25,
+    height: 25,
+  },
+  serviceTitle: {
+    fontSize: 25,
+    color: 'black',
+    fontWeight: 'bold',
+    marginBottom: 10,
+    marginTop: 30,
+  },
+  servContent: {
+    alignItems: 'center',
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginHorizontal: 15,
+  },
+  servContainer: {
+    marginTop: 15,
+  },
+  ratingContainer: {
+    // marginTop: 10,
+    padding: 10,
+  },
+  ratingHeader: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    marginBottom: 10,
+  },
+  ratingScore: {
+    fontSize: 22,
+    fontWeight: 'bold',
+    color: 'black',
+  },
+  ratingInfo: {
+    fontSize: 20,
+    fontWeight: 'bold',
+    color: 'black',
+    marginLeft: 15,
+  },
+  ratingCount: {
+    fontSize: 18,
+    color: 'grey',
+  },
+  ratingBars: {
+    marginTop: 10,
+  },
+  ratingRow: {
+    marginBottom: 10,
+  },
+  ratingLabelContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  ratingValue: {
+    fontSize: 17,
+    color: 'black',
+    marginRight: 10,
+  },
+  ratingLabel: {
+    fontSize: 16,
+    color: 'black',
+  },
+  ratingBarBackground: {
+    // width: width * 0.6,
+    height: 8,
+    backgroundColor: '#f0f0f0',
+    borderRadius: 5,
+    overflow: 'hidden',
+  },
+  ratingBarFill: {
+    height: 8,
+    backgroundColor: '#33cc66',
+  },
+  avater: {
+    width: 50,
+    height: 50,
+    borderRadius: 25,
+  },
+  commentContainer: {
+    width: width * 0.9,
+    backgroundColor: '#F0F2F2',
+    borderRadius: 15,
+    padding: 12,
+    marginBottom: 25,
+  },
+  avaterContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  nameText: {
+    fontSize: 22,
+    color: 'black',
+    fontWeight: '500',
+    marginLeft: 10,
+  },
+  timeContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 8,
+  },
+  timeContainerLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  timeText: {
+    color: 'black',
+    fontSize: 16,
+  },
+  rateText: {
+    fontSize: 20,
+    color: 'black',
+    fontWeight: '500',
+  },
+  ratingContent: {
+    flexDirection: 'row',
+    marginTop: 5,
+    alignItems: 'baseline',
+  },
+  commentsText: {
+    fontSize: 16,
+    textAlign: 'justify',
+    marginTop: 5,
+  },
+  checkMore: {
+    fontSize: 20,
+    color: '#007bff',
+    fontWeight: 'bold',
+    marginLeft: 260,
+  },
+  mapContainer: {
+    marginTop: 20,
+    width: width * 0.9,
+    borderRadius: 15,
+    borderWidth: 2,
+    borderColor: 'grey',
+  },
+  mapBg: {
+    width: '100%',
+    height: 200,
+    borderRadius: 15,
+  },
+  recommendContainer: {
+    padding: 8,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginTop: 8,
+  },
+  recommendContainerLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  locationText: {
+    fontSize: 17,
+    color: 'grey',
+    marginLeft: 10,
+    fontWeight: '500',
+  },
+  policyContainer: {
+    padding: 16,
+  },
+  policyRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 24,
+    marginTop: 15,
+  },
+  policyItem: {
+    flex: 1,
+  },
+  policyTitle: {
+    fontSize: 16,
+    marginBottom: 8,
+    color: 'black',
+  },
+  policyTime: {
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
+  policySection: {
+    marginBottom: 24,
+  },
+  policyIconText: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 8,
+  },
+  policySubtitle: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    marginLeft: 8,
+    color: 'black',
+  },
+  policyDescription: {
+    fontSize: 16,
+    color: '#6e6e6e',
+  },
+  bedOption: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  bedLabel: {
+    backgroundColor: '#3cd296',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+    color: 'white',
+    marginRight: 8,
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+  bedLabelPaid: {
+    backgroundColor: '#f7ce52',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 4,
+    color: 'black',
+    marginRight: 8,
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
+  bedDescription: {
+    fontSize: 16,
+    color: '#6e6e6e',
+    textAlign: 'justify',
+    marginRight: 5,
+    flex: 1,
+  },
+  viewAllText: {
+    color: '#007bff',
+    fontSize: 20,
+    fontWeight: 'bold',
+    textAlign: 'right',
+  },
+});
