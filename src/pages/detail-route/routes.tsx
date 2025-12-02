@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import {styles} from './styles/routeStyle';
 import {Icon} from '@ui-kitten/components';
-import {MapView, Polyline, Marker} from 'react-native-amap3d';
+// import {MapView, Polyline, Marker} from 'react-native-amap3d';
 
 const DAY_1_SPOTS = [
   {
@@ -42,6 +42,10 @@ const DAY_1_SPOTS = [
 
 export const DetailRoute = ({navigation}): React.ReactElement => {
   return (
+    <View style={{flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#f0f0f0'}}>
+        <Text>地图模块正在重构中...</Text>
+    </View>
+    /*
     <MapView
       style={{flex: 1}}
       initialCameraPosition={{
@@ -59,6 +63,7 @@ export const DetailRoute = ({navigation}): React.ReactElement => {
         description="首都"
       />
     </MapView>
+    */
     // <View>
     //   <Text>111</Text>
     //   <Text>What can i say</Text>

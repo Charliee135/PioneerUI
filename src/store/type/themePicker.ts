@@ -1,5 +1,5 @@
 export interface ThemePickerState {
-  selectedText: string;
+  selectedText: string[];
 }
 
 export interface RootState {

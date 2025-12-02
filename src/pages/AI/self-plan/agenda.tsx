@@ -3,16 +3,15 @@ import {
   View,
   Text,
   TouchableOpacity,
-  SafeAreaView,
   ScrollView,
   Animated,
   Dimensions,
   TouchableWithoutFeedback,
 } from 'react-native';
-import {Plan} from './plan';
-import {styles} from '../styles/agendaStyle';
+import {Plan} from './components/plan';
 import {Divider, Icon} from '@ui-kitten/components';
-import {Settings} from '../../../../components/moreSettings';
+import {Settings} from './components/more-settings';
+import {styles} from './agendaStyle';
 
 const {width, height} = Dimensions.get('window');
 
@@ -20,23 +19,35 @@ export const Agenda = ({navigation}): React.ReactElement => {
   const [modalVisible, setModalVisible] = useState<boolean>(false);
   const [plans, setPlans] = useState([{id: Date.now()}]);
   const [settingVisible, setSettingVisible] = useState(false);
+  const [currentPlanId, setCurrentPlanId] = useState<number | null>(null); // 追踪当前操作的plan ID
   const slideAnim = useState(new Animated.Value(height))[0];
   const [backgroundOpacity] = useState(new Animated.Value(0));
 
+  /**
+   * 添加新的plan单元
+   */
   const handleAddPlan = () => {
     setPlans([...plans, {id: Date.now()}]);
   };
 
-  const handleDeletePlan = id => {
+  /**
+   * 删除指定的plan单元
+   */
+  const handleDeletePlan = (id: number) => {
     setPlans(plans.filter(plan => plan.id !== id));
-    setSettingVisible(false);
+    toggleSetting(null); // 关闭设置弹窗
   };
 
-  const toggleSetting = () => {
+  /**
+   * 切换设置弹窗显示/隐藏
+   * @param planId - 当前操作的plan ID，如果为null则关闭弹窗
+   */
+  const toggleSetting = (planId: number | null) => {
     if (settingVisible) {
+      // 关闭动画：drawer从0滑到height，backdrop淡出
       Animated.parallel([
         Animated.timing(slideAnim, {
-          toValue: 0,
+          toValue: height,
           duration: 300,
           useNativeDriver: true,
         }),
@@ -45,25 +56,29 @@ export const Agenda = ({navigation}): React.ReactElement => {
           duration: 300,
           useNativeDriver: true,
         }),
-      ]).start(() => setSettingVisible(false));
+      ]).start(() => {
+        setSettingVisible(false);
+        setCurrentPlanId(null);
+      });
     } else {
       setSettingVisible(true);
+      setCurrentPlanId(planId);
       Animated.parallel([
         Animated.timing(slideAnim, {
           toValue: 0,
-          duration: 200,
+          duration: 300,
           useNativeDriver: true,
         }),
         Animated.timing(backgroundOpacity, {
           toValue: 0.5,
-          duration: 200,
+          duration: 300,
           useNativeDriver: true,
         }),
       ]).start();
     }
   };
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View>
           <View style={styles.bgImg}>
@@ -96,9 +111,10 @@ export const Agenda = ({navigation}): React.ReactElement => {
               <>
                 <Plan
                   key={plan.id}
+                  planId={plan.id.toString()}
                   onAdd={handleAddPlan}
                   onDelete={() => handleDeletePlan(plan.id)}
-                  onSetting={toggleSetting}
+                  onSetting={() => toggleSetting(plan.id)}
                 />
                 <Divider style={styles.divider} />
               </>
@@ -107,7 +123,7 @@ export const Agenda = ({navigation}): React.ReactElement => {
         </View>
       </ScrollView>
       {settingVisible && (
-        <TouchableWithoutFeedback onPress={toggleSetting}>
+        <TouchableWithoutFeedback onPress={() => toggleSetting(null)}>
           <Animated.View
             style={[styles.background, {opacity: backgroundOpacity}]}
           />
@@ -116,9 +132,9 @@ export const Agenda = ({navigation}): React.ReactElement => {
       {settingVisible && (
         <Animated.View
           style={[styles.drawer, {transform: [{translateY: slideAnim}]}]}>
-          <Settings onDelete={handleDeletePlan} />
+          <Settings onDelete={() => handleDeletePlan(currentPlanId!)} />
         </Animated.View>
       )}
-    </SafeAreaView>
+    </View>
   );
 };

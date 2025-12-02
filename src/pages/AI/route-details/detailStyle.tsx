@@ -1,4 +1,4 @@
-import {StyleSheet, Dimensions} from 'react-native';
+import {StyleSheet, Dimensions, Platform} from 'react-native';
 
 const {width, height} = Dimensions.get('window');
 
@@ -10,9 +10,10 @@ export const styles = StyleSheet.create({
   },
   bgImg: {
     width: width,
-    height: 100,
-    // backgroundColor: '#b8dff4',
-    backgroundColor: '#cccccc',
+    height: height * 0.2,
+    // backgroundColor: '#cccccc',
+    // backgroundColor:'#87CEEB',
+    backgroundColor: '#b8dff4',
     // backgroundColor: '#e6e6e6',
     position: 'absolute',
     borderBottomLeftRadius: 50,
@@ -28,7 +29,7 @@ export const styles = StyleSheet.create({
   },
   menu: {
     flex: 1,
-    marginTop: 12,
+    marginTop: height * 0.06,
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
@@ -50,7 +51,7 @@ export const styles = StyleSheet.create({
   },
   tipAndStartContainer: {
     alignItems: 'center',
-    marginTop: 120,
+    marginTop: height * 0.22,
   },
   bottom: {
     flex: 1,
@@ -61,6 +62,7 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     width: '100%',
+    marginBottom: 12,
   },
   startLeft: {
     flexDirection: 'row',
@@ -133,6 +135,7 @@ export const styles = StyleSheet.create({
     marginLeft: 5,
     position: 'absolute',
     left: 7,
+    right: 0,
     top: 28,
   },
   iconBg: {
@@ -163,7 +166,7 @@ export const styles = StyleSheet.create({
     fontSize: 30,
     fontWeight: 'bold',
     textAlign: 'center',
-    color: 'blue',
+    color: '#007AFF',
     fontStyle: 'italic',
   },
   tipText: {
@@ -171,5 +174,77 @@ export const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: 25,
     color: 'black',
+  },
+  // 导航应用选择弹窗样式（ActionSheet 底部弹出）
+  modalWrapper: {
+    justifyContent: 'flex-end',
+    margin: 0,
+  },
+  navigationActionSheet: {
+    width: width * 0.95,
+    backgroundColor: 'transparent',
+    paddingHorizontal: 10,
+    paddingBottom: Platform.OS === 'ios' ? 34 : 10, // iOS 安全区域
+  },
+  // 主内容区域（包含标题和选项列表）
+  actionSheetMainContent: {
+    backgroundColor: 'white',
+    borderRadius: 14,
+    marginBottom: 8, // 与取消按钮的间距
+    overflow: 'hidden',
+  },
+  actionSheetHeader: {
+    backgroundColor: '#f9f9f9',
+    paddingVertical: 12,
+    borderBottomWidth: 0.5,
+    borderBottomColor: '#d1d1d6',
+  },
+  actionSheetTitle: {
+    fontSize: 13,
+    color: '#8e8e93',
+    textAlign: 'center',
+  },
+  actionSheetContent: {
+    backgroundColor: 'white',
+  },
+  actionSheetItem: {
+    paddingVertical: 16,
+    paddingHorizontal: 20,
+    backgroundColor: 'white',
+    borderBottomWidth: 0.5,
+    borderBottomColor: '#d1d1d6',
+  },
+  actionSheetLastItem: {
+    borderBottomWidth: 0, // 最后一项不显示底部边框
+  },
+  actionSheetItemContent: {
+    alignItems: 'center',
+  },
+  actionSheetItemText: {
+    fontSize: 20,
+    color: '#000',
+    textAlign: 'center',
+  },
+  actionSheetItemStatus: {
+    fontSize: 15,
+    color: '#8e8e93',
+  },
+  actionSheetItemSubtitle: {
+    fontSize: 13,
+    color: '#007AFF',
+    marginTop: 4,
+    textAlign: 'center',
+  },
+  // 取消按钮 - 独立的卡片
+  actionSheetCancelButton: {
+    backgroundColor: 'white',
+    borderRadius: 14,
+    paddingVertical: 16,
+  },
+  actionSheetCancelText: {
+    fontSize: 20,
+    color: '#007AFF',
+    textAlign: 'center',
+    fontWeight: '600',
   },
 });

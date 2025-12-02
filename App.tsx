@@ -13,25 +13,24 @@ import {Provider} from 'react-redux';
 import {GestureHandlerRootView} from 'react-native-gesture-handler';
 import store from './src/store';
 import AI from './src/pages/AI/main';
-import {SearchInput} from './components/SearchInput';
 import {EvaIconsPack} from '@ui-kitten/eva-icons';
 import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createMaterialTopTabNavigator} from '@react-navigation/material-top-tabs';
-import {DayRoute} from './src/pages/AI/day-route';
+import {DayRoute} from './src/pages/AI/day-routes/day-route';
 import {Theme} from './src/pages/AI/theme';
-import {Detail} from './src/pages/AI/detail';
-import {SpotsDetail} from './src/pages/AI/spotsDetail';
+import {Detail} from './src/pages/AI/route-details/detail';
+// import {SpotsDetail} from './src/pages/AI/spotsDetail';
 import {Hotel} from './src/pages/hotel/hotel';
 import {Social} from './src/pages/social/socialPost';
 import {HotelDetail} from './src/pages/hotel/hotelDetail';
 import {Home} from './src/pages/home/home';
 import {Person} from './src/pages/settings/person-setting';
-import {StartingPoint} from './src/pages/AI/starting-point';
+import {StartingPoint} from './src/pages/AI/day-routes/components/starting-point';
 import {Restaurant} from './src/pages/restaurant/restaurant';
 import {RestaurantDetail} from './src/pages/restaurant/restaurant-detail';
-import {Agenda} from './src/pages/AI/plan/agenda';
+import {Agenda} from './src/pages/AI/self-plan/agenda';
 import {PartnerPost} from './src/pages/social/partnerPost';
 import {Chat} from './src/pages/social/chat';
 import {SocialContent} from './src/pages/social/social';
@@ -229,11 +228,6 @@ const App = () => (
               options={{headerShown: false}}
             />
             <Stack.Screen
-              name="locationSearch"
-              component={SearchInput}
-              options={{headerShown: false}}
-            />
-            <Stack.Screen
               name="dayRoute"
               component={DayRoute}
               options={{headerShown: false}}
@@ -248,11 +242,11 @@ const App = () => (
               component={Detail}
               options={{headerShown: false}}
             />
-            <Stack.Screen
+            {/* <Stack.Screen
               name="spots"
               component={SpotsDetail}
               options={{title: 'Detail'}}
-            />
+            /> */}
             <Stack.Screen
               name="Spots"
               component={Spots}

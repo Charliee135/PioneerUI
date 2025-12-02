@@ -4,11 +4,12 @@ require_relative '../node_modules/@react-native-community/cli-platform-ios/nativ
 platform :ios, min_ios_version_supported
 prepare_react_native_project!
 
-linkage = ENV['USE_FRAMEWORKS']
-if linkage != nil
-  Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
-  use_frameworks! :linkage => linkage.to_sym
-end
+# linkage = ENV['USE_FRAMEWORKS']
+# if linkage != nil
+#   Pod::UI.puts "Configuring Pod with #{linkage}ally linked Frameworks".green
+#   use_frameworks! :linkage => linkage.to_sym
+# end
+use_frameworks! :linkage => :static
 
 target 'pioneerUI' do
   config = use_native_modules!
@@ -21,9 +22,9 @@ target 'pioneerUI' do
   )
 
   # 添加高德地图相关 SDK
-  pod 'AMap3DMap'        # 3D地图SDK
-  pod 'AMapSearch'       # 搜索服务SDK
-  pod 'AMapLocation'     # 定位SDK
+  # pod 'AMap3DMap'        # 3D地图SDK
+  # pod 'AMapSearch'       # 搜索服务SDK
+  # pod 'AMapLocation'     # 定位SDK
 
   target 'pioneerUITests' do
     inherit! :complete

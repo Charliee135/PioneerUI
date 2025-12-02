@@ -10,7 +10,7 @@ export const styles = StyleSheet.create({
     resizeMode: 'cover',
   },
   menu: {
-    marginTop: 12,
+    marginTop: height * 0.06,
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -21,7 +21,7 @@ export const styles = StyleSheet.create({
   },
   createButtonContainer: {
     width: 80,
-    height: 33,
+    height: 35,
     borderRadius: 10,
     alignItems: 'center',
     justifyContent: 'center',

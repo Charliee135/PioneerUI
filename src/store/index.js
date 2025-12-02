@@ -4,6 +4,8 @@ import peopleReducer from './components/peopleCountSlice';
 import themePickerReducer from './components/themePickSlice';
 import selectedItemsReducer from './components/dayItemSlice';
 import budgetReducer from './components/budgetSlice';
+import startingPointReducer from './components/startingPointSlice';
+import planLocationReducer from './components/planLocationSlice';
 
 const store = configureStore({
   reducer: {
@@ -12,6 +14,8 @@ const store = configureStore({
     themePicker: themePickerReducer,
     selectedItems: selectedItemsReducer,
     budget: budgetReducer,
+    startingPoint: startingPointReducer,
+    planLocation: planLocationReducer,
   },
 });
 

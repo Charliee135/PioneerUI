@@ -63,7 +63,7 @@ export const Theme = ({navigation, route}): React.ReactElement => {
           <TouchableOpacity
             style={styles.createButtonContainer}
             onPress={() => navigation.navigate('dayRoute')}>
-            <Text style={{color: 'black'}}>Confirm</Text>
+            <Text style={{color: 'black',}}>Confirm</Text>
           </TouchableOpacity>
         </View>
       </View>

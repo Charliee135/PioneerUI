@@ -14,11 +14,18 @@ export const daysBodyStyle = StyleSheet.create({
     marginBottom: 16,
     marginTop: 16,
   },
+  // 紧凑版行容器 - 用于第一天有 budget 的情况
+  rowContainerCompact: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 10,
+    marginTop: 10,
+  },
   bodyContainer: {
     flexDirection: 'row',
     height: height / 25,
     borderColor: 'black',
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderRadius: 20,
   },
   content: {
@@ -26,12 +33,14 @@ export const daysBodyStyle = StyleSheet.create({
     justifyContent: 'flex-start',
     alignItems: 'center',
     paddingHorizontal: 10,
+    paddingRight: 5,
+    width: 205,
   },
   vText: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '400',
     marginLeft: 20,
-    color: 'black',
+    // color: '#a6a6a6',
   },
   icon: {
     marginLeft: 8,
@@ -39,7 +48,6 @@ export const daysBodyStyle = StyleSheet.create({
   localMessage: {
     flexDirection: 'column',
     marginTop: 10,
-    marginBottom: 30,
   },
   ownContainer: {
     justifyContent: 'center',
@@ -50,11 +58,11 @@ export const daysBodyStyle = StyleSheet.create({
   infoContainer: {
     flexDirection: 'row',
     // flexWrap: 'wrap',
-    marginLeft: 12,
+    marginRight: 12,
     alignItems: 'center',
     justifyContent: 'flex-end',
   },
   infoText: {
-    marginLeft: 5,
+    marginRight: 5,
   },
 });

@@ -10,10 +10,10 @@ export const styles = StyleSheet.create({
   },
   bgImg: {
     width: width,
-    height: height / 6,
+    height: height * 0.2,
   },
   menu: {
-    marginTop: 12,
+    marginTop: height * 0.06,
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -26,7 +26,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   topContainer: {
-    marginTop: height / 8,
+    marginTop: height / 9,
     width: width * 0.85,
     height: 100,
     backgroundColor: 'white',
@@ -39,7 +39,7 @@ export const styles = StyleSheet.create({
   },
   topText: {
     alignItems: 'center',
-    marginTop: 5,
+    marginTop: 10,
   },
   text: {
     fontSize: 25,
@@ -66,34 +66,34 @@ export const styles = StyleSheet.create({
   },
   cardContainer: {
     width: width * 0.8,
-    height: height * 0.46,
-    borderRadius: 15,
-    backgroundColor: 'white',
-    elevation: 5,
+    height: height * 0.48,
   },
   swiper: {
     marginTop: 150,
     width: width,
-    height: height * 0.6,
+    // height: height * 0.6,
   },
   cardContent: {
     flex: 1,
+    backgroundColor: 'white',
+    borderRadius: 15,
+    height: height * 0.6,
   },
   header: {
     flexDirection: 'row',
     marginBottom: 10,
   },
   titleFont: {
-    fontSize: 35,
+    fontSize: 30,
     fontWeight: 'bold',
     color: 'black',
   },
   date: {
-    marginTop: 22,
-    marginLeft: 120,
+    marginTop: 35,
+    marginLeft: 110,
   },
   dateFont: {
-    fontSize: 30,
+    fontSize: 26,
     fontWeight: 'bold',
     color: 'black',
   },
@@ -112,17 +112,19 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     height: height / 25,
     borderColor: 'black',
-    borderWidth: 2,
+    borderWidth: 1.5,
     borderRadius: 20,
   },
   content: {
     flexDirection: 'row',
     justifyContent: 'flex-start',
     alignItems: 'center',
+    paddingRight:5,
+    width:205,
     paddingHorizontal: 10,
   },
   vText: {
-    fontSize: 16,
+    fontSize: 14,
     fontWeight: '400',
     marginLeft: 20,
     color: 'black',
@@ -143,12 +145,12 @@ export const styles = StyleSheet.create({
   infoContainer: {
     flexDirection: 'row',
     // flexWrap: 'wrap',
-    marginLeft: 12,
+    marginRight: 12,
     alignItems: 'center',
     justifyContent: 'flex-end',
   },
   infoText: {
-    marginLeft: 5,
+    marginRight: 5,
   },
   footerContainer: {
     marginTop: 15,
@@ -206,13 +208,13 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     bottom: 0,
     width: '100%',
-    backgroundColor: 'white',
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
-    shadowColor: '#000',
-    shadowOffset: {width: 0, height: 2},
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-    elevation: 5,
+  },
+  budgetBackground: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'black',
   },
 });

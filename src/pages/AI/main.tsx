@@ -13,6 +13,7 @@ import {
   Image,
   ImageBackground,
   Dimensions,
+  StatusBar,
 } from 'react-native';
 import LottieView from 'lottie-react-native';
 import {TouchableOpacity} from 'react-native';
@@ -99,80 +100,79 @@ const AI = ({navigation, route}) => {
   };
 
   return (
-    <>
-      <SafeAreaView style={styles.container}>
-        <Animated.View
-          style={[
-            styles.bgImgBorder,
-            {
-              transform: [{translateY}],
-              borderBottomLeftRadius: borderRadius,
-              borderBottomRightRadius: borderRadius,
-            },
-          ]}>
-          <ImageBackground source={bgImg} style={styles.background} />
-        </Animated.View>
-        <Plane animatedStyle={animatedStyle} />
-        <View style={styles.iconsContainer}>
-          <View style={styles.iconsGrid}>
-            <Animated.View
-              style={[styles.rowContainer, {opacity: firstLineOpacity}]}>
-              <View style={styles.IconText}>
-                <Image style={styles.icon} source={peopleCountImg} />
-                <View style={styles.itext}>
-                  <PeopleCount />
-                </View>
+    <SafeAreaView style={styles.container}>
+      {/* <StatusBar translucent backgroundColor="blue" barStyle="light-content" /> */}
+      <Animated.View
+        style={[
+          styles.bgImgBorder,
+          {
+            transform: [{translateY}],
+            borderBottomLeftRadius: borderRadius,
+            borderBottomRightRadius: borderRadius,
+          },
+        ]}>
+        <ImageBackground source={bgImg} style={styles.background} />
+      </Animated.View>
+      <Plane animatedStyle={animatedStyle} />
+      <View style={styles.iconsContainer}>
+        <View style={styles.iconsGrid}>
+          <Animated.View
+            style={[styles.rowContainer, {opacity: firstLineOpacity}]}>
+            <View style={styles.IconText}>
+              <Image style={styles.icon} source={peopleCountImg} />
+              <View style={styles.itext}>
+                <PeopleCount />
               </View>
-              <View style={styles.IconText}>
-                <Image style={styles.icon} source={themeImg} />
-                <View style={styles.itext}>
-                  <ThemePicker />
-                </View>
+            </View>
+            <View style={styles.IconText}>
+              <Image style={styles.icon} source={themeImg} />
+              <View style={styles.itext}>
+                <ThemePicker />
               </View>
-            </Animated.View>
-            <Animated.View
-              style={[styles.rowContainer, {opacity: secondLineOpacity}]}>
-              <View style={styles.IconText}>
-                <Image style={styles.icon} source={mapImg} />
-                <View style={styles.itext}>
-                  <PickContainer
-                    onPress={() => navigation.navigate('locationSearch')}
-                    text={selectedLocation}
-                    imageUrl={addressIcon}
-                  />
-                </View>
+            </View>
+          </Animated.View>
+          <Animated.View
+            style={[styles.rowContainer, {opacity: secondLineOpacity}]}>
+            <View style={styles.IconText}>
+              <Image style={styles.icon} source={mapImg} />
+              <View style={styles.itext}>
+                <PickContainer
+                  onSelectLocation={location => setSelectedLocation(location)}
+                  text={selectedLocation}
+                  imageUrl={addressIcon}
+                />
               </View>
-              <View style={styles.IconText}>
-                <Image style={styles.icon} source={calendarImg} />
-                <View style={styles.itext}>
-                  <DatePicker />
-                </View>
+            </View>
+            <View style={styles.IconText}>
+              <Image style={styles.icon} source={calendarImg} />
+              <View style={styles.itext}>
+                <DatePicker />
               </View>
-            </Animated.View>
+            </View>
+          </Animated.View>
+        </View>
+      </View>
+      {visible && (
+        <View style={styles.content}>
+          <View style={styles.button}>
+            <TouchableOpacity
+              onPress={startAnimation}
+              style={[styles.startButton, {marginBottom: 15}]}>
+              <Text style={styles.startButtonText}>Start</Text>
+            </TouchableOpacity>
+            <Text style={styles.text}>Enjoy a magical journey</Text>
           </View>
         </View>
-        {visible && (
-          <View style={styles.content}>
-            <Text style={styles.text}>Enjoy a magical journey</Text>
-            <View style={styles.button}>
-              <TouchableOpacity
-                onPress={startAnimation}
-                style={styles.startButton}>
-                <Text style={styles.startButtonText}>Start</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        )}
-        {!visible && (
-          <Animated.View
-            style={[styles.sureButtonContainer, {opacity: secondLineOpacity}]}>
-            <TouchableOpacity onPress={handleSureButtonPress}>
-              <Text style={styles.sureButtonText}>One-click generation</Text>
-            </TouchableOpacity>
-          </Animated.View>
-        )}
-      </SafeAreaView>
-    </>
+      )}
+      {!visible && (
+        <Animated.View
+          style={[styles.sureButtonContainer, {opacity: secondLineOpacity}]}>
+          <TouchableOpacity onPress={handleSureButtonPress}>
+            <Text style={styles.sureButtonText}>One-click generation</Text>
+          </TouchableOpacity>
+        </Animated.View>
+      )}
+    </SafeAreaView>
   );
 };
 

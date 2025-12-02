@@ -28,12 +28,8 @@ export const Settings = ({onDelete}): React.ReactElement => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: 'white',
     padding: 10,
-    borderTopLeftRadius: 10,
-    borderTopRightRadius: 10,
     justifyContent: 'space-around',
-    // height: height * 0.25,
   },
   rowContainer: {
     alignItems: 'center',

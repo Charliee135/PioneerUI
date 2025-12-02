@@ -3,7 +3,7 @@ import {StyleSheet} from 'react-native';
 export const styles = StyleSheet.create({
   input: {
     marginLeft: 5,
-    fontSize: 13,
+    fontSize: 16,
     maxHeight: 35,
     textAlign: 'auto',
     paddingVertical: 5,

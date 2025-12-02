@@ -13,6 +13,9 @@ export const styles = StyleSheet.create({
     height: height / 2,
   },
   bgImgBorder: {
+    // position: 'absolute',
+    top: 0,
+    left: 0,
     width: width,
     height: height / 2,
     overflow: 'hidden',
@@ -20,19 +23,22 @@ export const styles = StyleSheet.create({
   plane: {
     position: 'absolute',
     left: (width - 240) / 2,
-    bottom: height / 2 - 130,
+    bottom: height / 2 - 150,
   },
   content: {
     flex: 1,
     justifyContent: 'flex-end',
     alignItems: 'center',
+    // marginTop: 100,
   },
   text: {
     fontSize: 18,
-    marginBottom: 50,
+    // marginBottom: 20,
   },
   button: {
-    bottom: 170,
+    marginBottom: 100,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   startButton: {
     width: 80,
@@ -70,9 +76,9 @@ export const styles = StyleSheet.create({
     width: '100%',
   },
   icon: {
-    width: 120,
-    height: 120,
-    marginHorizontal: 40,
+    width: 90,
+    height: 90,
+    marginHorizontal: 45,
   },
   IconText: {
     flexDirection: 'column',
@@ -86,7 +92,7 @@ export const styles = StyleSheet.create({
     flex: 1,
     width: 200,
     height: 50,
-    borderWidth: 2,
+    // borderWidth: 2,
     borderRadius: 20,
     position: 'absolute',
     bottom: 120,
@@ -95,9 +101,11 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: width / 4,
+    backgroundColor: '#b8dff4',
   },
   sureButtonText: {
     fontWeight: 'bold',
     fontSize: 16,
+    color: 'white',
   },
 });
