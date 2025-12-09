@@ -7,15 +7,58 @@ import {styles} from '../styles/planStyle';
 interface AddListProps {
   visible: boolean;
   onVisibilityChange: (visible: boolean) => void;
+  data?: {
+    title: string;
+    items: {id: number; value: string}[];
+  };
+  onChange?: (data: {
+    title: string;
+    items: {id: number; value: string}[];
+  }) => void;
 }
 
 export const AddList = ({
   visible,
   onVisibilityChange,
+  data,
+  onChange,
 }: AddListProps): React.ReactElement | null => {
-  const [isEditing, setIsEditing] = useState(false);
-  const [listTitle, setListTitle] = useState('添加标题');
-  const [items, setItems] = useState([{id: 1, value: ''}]);
+  // 使用 props 初始化，如果没有则使用默认值
+  const [listTitle, setListTitle] = useState(data?.title || '添加标题');
+  const [items, setItems] = useState(data?.items || [{id: 1, value: ''}]);
+
+  // 判断是否有初始数据，如果有则默认展开编辑模式
+  const hasInitialData =
+    data &&
+    (data.title !== '添加标题' ||
+      (data.items.length > 0 && data.items.some(i => i.value.trim() !== '')));
+
+  const [isEditing, setIsEditing] = useState(hasInitialData || false);
+
+  // 当 data prop 更新且组件不可见或刚加载时，可能需要同步？
+  // 简单起见，我们假设父组件控制 source of truth，这里我们使用 useEffect 同步 data 到 internal state
+  // 但要注意避免循环更新。通常如果是受控组件，应该直接用 props。
+  React.useEffect(() => {
+    if (data) {
+      setListTitle(data.title);
+      setItems(data.items);
+
+      const hasContent =
+        data.title !== '添加标题' ||
+        (data.items.length > 0 && data.items.some(i => i.value.trim() !== ''));
+
+      if (hasContent) {
+        setIsEditing(true);
+      }
+    }
+  }, [data]);
+
+  // 统一的数据更新通知函数
+  const notifyChange = (newTitle: string, newItems: any[]) => {
+    if (onChange) {
+      onChange({title: newTitle, items: newItems});
+    }
+  };
 
   if (!visible) {
     return null;
@@ -25,23 +68,29 @@ export const AddList = ({
    * 删除清单项
    */
   const handleDelete = (id: number) => {
-    setItems(items.filter(item => item.id !== id));
+    const newItems = items.filter(item => item.id !== id);
+    setItems(newItems);
+    notifyChange(listTitle, newItems);
   };
 
   /**
    * 添加清单项
    */
   const handleAddItem = () => {
-    setItems([...items, {id: Date.now(), value: ''}]);
+    const newItems = [...items, {id: Date.now(), value: ''}];
+    setItems(newItems);
+    notifyChange(listTitle, newItems);
   };
 
   /**
    * 修改清单项内容
    */
   const handleChangeText = (id: number, text: string) => {
-    setItems(
-      items.map(item => (item.id === id ? {...item, value: text} : item)),
+    const newItems = items.map(item =>
+      item.id === id ? {...item, value: text} : item,
     );
+    setItems(newItems);
+    notifyChange(listTitle, newItems);
   };
 
   /**
@@ -49,6 +98,7 @@ export const AddList = ({
    */
   const handleListTitleChange = (text: string) => {
     setListTitle(text);
+    notifyChange(text, items);
   };
 
   /**
@@ -59,6 +109,9 @@ export const AddList = ({
     setIsEditing(false);
     setListTitle('添加标题');
     setItems([{id: 1, value: ''}]);
+    // 这里可能需要通知父组件清单被移除了，或者父组件根据 visible 判断
+    // 既然父组件有 onVisibilityChange，它可以在那里处理逻辑
+    notifyChange('添加标题', [{id: 1, value: ''}]); // 重置数据
   };
 
   return (

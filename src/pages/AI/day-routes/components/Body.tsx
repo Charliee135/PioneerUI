@@ -23,6 +23,7 @@ interface BodyProps {
   onBudget?: () => void;
   selectedBudget?: string;
   selectedCurrency?: string;
+  day?: number;
 }
 
 export const Body = ({
@@ -32,6 +33,7 @@ export const Body = ({
   onBudget,
   selectedBudget,
   selectedCurrency,
+  day,
 }: BodyProps): React.ReactElement => {
   // 获取当前卡片的起始点信息
   const startingPoint = useSelector(
@@ -182,7 +184,8 @@ export const Body = ({
           <Text style={daysBodyStyle.infoText}>This is your own plan</Text>
           <Icon name="bulb-outline" width={22} height={22} fill="blue" />
         </View>
-        <TouchableOpacity onPress={() => navigation.navigate('plan')}>
+        <TouchableOpacity
+          onPress={() => navigation.navigate('plan', {day: day})}>
           <View style={[daysBodyStyle.ownContainer, {width: 280}]}>
             <View style={daysBodyStyle.content}>
               <Icon name="link-2" width={25} height={25} />

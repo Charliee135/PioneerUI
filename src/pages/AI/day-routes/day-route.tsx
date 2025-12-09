@@ -146,6 +146,7 @@ export const DayRoute = ({navigation, route}) => {
               selectedBudget: selectedBudget,
               selectedCurrency: selectedCurrency,
             })}
+            day={card.day}
           />
           {/* 统一使用 Footer 组件，最后一天传入 isLastDay */}
           <Footer

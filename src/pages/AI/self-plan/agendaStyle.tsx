@@ -8,6 +8,7 @@ export const styles = StyleSheet.create({
     backgroundColor: 'white',
   },
   agendaWrapper: {
+    flex: 1,
     marginTop: height * 0.21,
   },
   bgImg: {
@@ -20,6 +21,7 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     borderBottomLeftRadius: 50,
     borderBottomRightRadius: 50,
+    // marginTop: height * 0.21,
   },
   bgTitle: {
     fontSize: 35,

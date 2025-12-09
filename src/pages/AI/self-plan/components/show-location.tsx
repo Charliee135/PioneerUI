@@ -1,31 +1,142 @@
 import {Icon} from '@ui-kitten/components';
-import React from 'react';
-import {View, Text, Image} from 'react-native';
+import React, {useState} from 'react';
+import {
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  ImageSourcePropType,
+  Modal,
+  Dimensions,
+  ScrollView,
+} from 'react-native';
 import {styles} from '../styles/locationStyle';
+
+const {width, height} = Dimensions.get('window');
 
 export const ShowLocation = ({
   location,
+  description,
+  imgUrl,
+  photos = [],
+  index,
+  visible,
+  onVisibilityChange,
 }: {
   location: string;
+  description: string;
+  imgUrl: string | ImageSourcePropType;
+  photos?: string[];
+  index?: number;
+  visible: boolean;
+  onVisibilityChange: (visible: boolean) => void;
 }): React.ReactElement => {
-  return (
-    <View style={styles.locationContainer}>
-      <View style={styles.locationContent}>
-        <View style={styles.locationHeader}>
-          <Icon name="pin" width={30} height={30} fill="#007AFF" />
-          <Text style={styles.locationText} numberOfLines={1}>
-            {location}
-          </Text>
-        </View>
-        <Text style={styles.locationDescription} numberOfLines={3}>
-          国家体育场，位于北京奥林匹克公园，是2008年北京奥运会的主体育场，并承担了2022年北京冬奥会和冬残奥会的开闭幕式。其独特的外观由钢架交错形成，如树枝编织成的鸟巢，由近91,000个座位构成。鸟巢不仅是标志性建筑，也是中国现代建筑的代表，并且在奥运会后已成为重要的体育和文化活动场所
-        </Text>
-      </View>
-      <Image
-        source={require('../../../../../assets/Image/BgImg/WechatIMG3595.jpeg')}
-        style={styles.locationImgUrl}
-        resizeMode="cover"
-      />
+  const [previewVisible, setPreviewVisible] = useState(false);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const imageSource: ImageSourcePropType =
+    typeof imgUrl === 'string' ? {uri: imgUrl} : imgUrl;
+
+  // 构造预览图片列表
+  const previewImages: (string | ImageSourcePropType)[] =
+    photos && photos.length > 0 ? photos : [imgUrl];
+
+  const handleImagePress = () => {
+    setPreviewVisible(true);
+  };
+
+  const handleScroll = (event: any) => {
+    const contentOffsetX = event.nativeEvent.contentOffset.x;
+    const newIndex = Math.round(contentOffsetX / width);
+    setCurrentIndex(newIndex);
+  };
+
+  const renderPin = () => (
+    <View style={styles.customPinContainer}>
+      <Text style={styles.customPinText}>{index}</Text>
     </View>
+  );
+
+  return (
+    <>
+      {visible ? (
+        <View style={styles.locationContainer}>
+          <View style={styles.locationContent}>
+            <View style={styles.locationHeader}>
+              {renderPin()}
+              <Text style={styles.locationText} numberOfLines={1}>
+                {location}
+              </Text>
+            </View>
+            <Text style={styles.locationDescription} numberOfLines={3}>
+              {description}
+            </Text>
+          </View>
+          <TouchableOpacity onPress={handleImagePress}>
+            <Image
+              source={imageSource}
+              style={styles.locationImgUrl}
+              resizeMode="cover"
+            />
+          </TouchableOpacity>
+        </View>
+      ) : (
+        <TouchableOpacity
+          style={styles.locationContainer}
+          onPress={() => onVisibilityChange(true)}>
+          <View style={styles.locationContent}>
+            <View style={styles.locationHeader}>
+              {renderPin()}
+              <Text style={styles.locationText} numberOfLines={1}>
+                {location}
+              </Text>
+            </View>
+          </View>
+          <TouchableOpacity onPress={handleImagePress}>
+            <Image
+              source={imageSource}
+              style={styles.locationImgUrl}
+              resizeMode="cover"
+            />
+          </TouchableOpacity>
+        </TouchableOpacity>
+      )}
+
+      {/* 图片预览 Modal */}
+      <Modal visible={previewVisible} transparent={true} animationType="fade">
+        <View style={styles.modalContainer}>
+          <TouchableOpacity
+            style={styles.closeButton}
+            onPress={() => setPreviewVisible(false)}>
+            <Icon name="close" width={30} height={30} fill="white" />
+          </TouchableOpacity>
+
+          <ScrollView
+            horizontal
+            pagingEnabled
+            showsHorizontalScrollIndicator={false}
+            onScroll={handleScroll}
+            scrollEventThrottle={16}>
+            {previewImages.map((img, i) => (
+              <View key={i} style={styles.imageWrapper}>
+                <Image
+                  source={typeof img === 'string' ? {uri: img} : img}
+                  style={styles.fullScreenImage}
+                  resizeMode="contain"
+                />
+              </View>
+            ))}
+          </ScrollView>
+
+          {previewImages.length > 1 && (
+            <View style={styles.pagination}>
+              <Text style={styles.paginationText}>
+                {currentIndex + 1} / {previewImages.length}
+              </Text>
+            </View>
+          )}
+        </View>
+      </Modal>
+    </>
   );
 };

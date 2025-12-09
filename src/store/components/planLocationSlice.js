@@ -8,8 +8,14 @@ const planLocationSlice = createSlice({
   name: 'planLocation',
   initialState: {
     planLocations: {}, // 存储每个 Plan 组件的地点信息，key 为 planId
+    dayPlans: {}, // 存储每一天对应的 planId 列表，key 为 day
   },
   reducers: {
+    // 设置某天的 planId 列表
+    setDayPlans: (state, action) => {
+      const {day, planIds} = action.payload;
+      state.dayPlans[day] = planIds;
+    },
     // 设置指定 Plan 的地点
     setPlanLocation: (state, action) => {
       const {planId, location} = action.payload;
@@ -27,6 +33,10 @@ const planLocationSlice = createSlice({
   },
 });
 
-export const {setPlanLocation, clearPlanLocation, clearAllPlanLocations} =
-  planLocationSlice.actions;
+export const {
+  setPlanLocation,
+  clearPlanLocation,
+  clearAllPlanLocations,
+  setDayPlans,
+} = planLocationSlice.actions;
 export default planLocationSlice.reducer;

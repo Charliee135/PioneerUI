@@ -173,7 +173,7 @@ export const Detail = ({navigation, route}): React.ReactElement => {
       const isLastItem = index === locations.length - 1;
 
       return (
-        <View style={{opacity: isActive ? 0.95 : 1}}>
+        <View style={{opacity: isActive ? 0.5 : 1}}>
           <LocationCard
             imgUrl={item.url}
             title={item.title}

@@ -31,20 +31,16 @@ export const Remark = ({
   onRemove,
   onCollapse,
 }: RemarkProps): React.ReactElement => {
-  // 计算当前框的高度
-  const boxHeight = box.isExpanded
-    ? box.isEditing
-      ? box.contentHeight
-      : 80
-    : 60;
-
   return (
-    <View key={box.id} style={[styles.remarkBox, {height: boxHeight}]}>
+    <View key={box.id} style={[styles.remarkBox]}>
       <TouchableOpacity
         style={[
           styles.tipWrapper,
-          {backgroundColor: box.isExpanded ? '#F0F2F5' : 'white'},
-          {height: boxHeight},
+          {
+            backgroundColor: box.isExpanded ? '#f5f5f5' : 'white',
+            minHeight: 60,
+            paddingBottom: box.isExpanded ? 40 : 10, // 展开时给底部图标留空间
+          },
         ]}
         onPress={() => !box.isEditing && onPress(box.id)}
         activeOpacity={0.7}
@@ -67,14 +63,39 @@ export const Remark = ({
               value={box.text}
               onChangeText={text => onTextChange(box.id, text)}
               onContentSizeChange={event => onContentSizeChange(box.id, event)}
-              style={styles.remarkInput}
-              textStyle={styles.remarkInputText}
+              style={{
+                flex: 1,
+                backgroundColor: 'transparent',
+                borderWidth: 0,
+                minHeight: 40,
+                marginLeft: 5,
+                paddingVertical: 0,
+              }}
+              textStyle={{
+                color: '#000000',
+                fontSize: 14,
+                marginHorizontal: 0,
+                fontFamily: 'System',
+              }}
               multiline={true}
               autoFocus={true}
               size="small"
             />
           ) : (
-            <Text style={styles.tipText} numberOfLines={0}>
+            <Text
+              style={[
+                styles.tipText,
+                {
+                  paddingVertical: 10,
+                  paddingLeft: 0,
+                  marginLeft: 5,
+                  flex: 1,
+                  fontSize: 14,
+                  color: '#000000',
+                  fontFamily: 'System',
+                },
+              ]}
+              numberOfLines={box.isExpanded ? 0 : 1}>
               {box.text || '在此添加备注'}
             </Text>
           )}
@@ -84,8 +105,9 @@ export const Remark = ({
             style={[
               styles.tipIconWrapper,
               {
-                alignSelf: 'flex-end',
-                marginTop: box.isEditing ? 10 : 15,
+                position: 'absolute',
+                bottom: 8,
+                right: 10,
               },
             ]}>
             <TouchableOpacity onPress={() => onRemove(box.id)}>
@@ -103,7 +125,7 @@ export const Remark = ({
                 width={22}
                 height={22}
                 fill="grey"
-                style={styles.remarkIcon}
+                style={[styles.remarkIcon, {marginRight: 0}]} // 移除最后一个图标的右边距
               />
             </TouchableOpacity>
           </View>

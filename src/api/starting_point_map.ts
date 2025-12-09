@@ -17,6 +17,7 @@ export interface AmapPOI {
   pname?: string;
   type?: string;
   typecode?: string;
+  photos?: {title: string; url: string}[];
 }
 
 /**
@@ -30,6 +31,8 @@ export interface SearchResult {
   cityname: string;
   adname: string;
   pname: string;
+  type: string;
+  photos: string[];
 }
 
 /**
@@ -63,7 +66,7 @@ export const searchPlace = async (
           city,
           offset: 20, // 返回最多20条结果
           page: 1,
-          extensions: 'base', // 返回基本信息
+          extensions: 'all', // 返回详细信息（包含图片等）
         },
       },
     );
@@ -88,6 +91,10 @@ export const searchPlace = async (
       cityname: poi.cityname || '',
       adname: poi.adname || '',
       pname: poi.pname || '',
+      type: poi.type || '',
+      photos: poi.photos
+        ? poi.photos.map(p => p.url.replace(/^http:\/\//, 'https://'))
+        : [],
     }));
   } catch (error) {
     console.error('搜索地点失败:', error);
@@ -136,4 +143,3 @@ export const getAddressByLocation = async (
     throw error;
   }
 };
-

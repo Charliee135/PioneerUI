@@ -11,6 +11,14 @@ export interface PlanLocation {
   cityname?: string; // 城市名
   adname?: string; // 区域名
   pname?: string; // 省份名
+  imgUrl?: string; // 图片URL
+  photos?: string[]; // 图片列表
+  remarks?: {id: number; text: string}[]; // 备注列表
+  checklist?: {
+    title: string;
+    items: {id: number; value: string}[];
+    visible: boolean;
+  }; // 清单数据
 }
 
 /**
@@ -19,6 +27,7 @@ export interface PlanLocation {
  */
 export interface PlanLocationState {
   planLocations: {[planId: string]: PlanLocation};
+  dayPlans: {[day: string]: string[]}; // 存储每一天对应的 planId 列表
 }
 
 export interface PlanLocationRootState {

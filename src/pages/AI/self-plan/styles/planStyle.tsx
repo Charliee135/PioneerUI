@@ -81,6 +81,7 @@ export const styles = StyleSheet.create({
   },
   remarkIcon: {
     marginRight: 20,
+    // marginBottom: 5,
   },
   cardWrapper: {
     flexDirection: 'row',
