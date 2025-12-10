@@ -105,6 +105,40 @@ export const Body = ({
           </TouchableOpacity>
         </View>
       )}
+      {/* 起始点选择行 */}
+      <View style={rowStyle}>
+        <View style={[daysBodyStyle.bodyContainer, {width: 235}]}>
+          <View style={daysBodyStyle.content}>
+            <Icon name="map-outline" width={25} height={25} fill="black" />
+            <Text
+              style={daysBodyStyle.vText}
+              numberOfLines={1}
+              ellipsizeMode="tail">
+              {startingPointText}
+            </Text>
+          </View>
+        </View>
+        <TouchableOpacity
+          onPress={() => navigation.navigate('startingPoint', {cardId: id})}>
+          {hasStartingPoint ? (
+            <Icon
+              name="checkmark-circle-2"
+              width={33}
+              height={33}
+              fill="#8BE374"
+              style={daysBodyStyle.icon}
+            />
+          ) : (
+            <Icon
+              name="plus-circle"
+              width={33}
+              height={33}
+              fill="#000000"
+              style={daysBodyStyle.icon}
+            />
+          )}
+        </TouchableOpacity>
+      </View>
       {/* 主题选择行 */}
       <View style={rowStyle}>
         <View style={[daysBodyStyle.bodyContainer, {width: 235}]}>
@@ -126,40 +160,6 @@ export const Body = ({
         <TouchableOpacity
           onPress={() => navigation.navigate('Theme', {cardId: id})}>
           {hasSelectedItem ? (
-            <Icon
-              name="checkmark-circle-2"
-              width={33}
-              height={33}
-              fill="#8BE374"
-              style={daysBodyStyle.icon}
-            />
-          ) : (
-            <Icon
-              name="plus-circle"
-              width={33}
-              height={33}
-              fill="#000000"
-              style={daysBodyStyle.icon}
-            />
-          )}
-        </TouchableOpacity>
-      </View>
-      {/* 起始点选择行 */}
-      <View style={rowStyle}>
-        <View style={[daysBodyStyle.bodyContainer, {width: 235}]}>
-          <View style={daysBodyStyle.content}>
-            <Icon name="map-outline" width={25} height={25} fill="black" />
-            <Text
-              style={daysBodyStyle.vText}
-              numberOfLines={1}
-              ellipsizeMode="tail">
-              {startingPointText}
-            </Text>
-          </View>
-        </View>
-        <TouchableOpacity
-          onPress={() => navigation.navigate('startingPoint', {cardId: id})}>
-          {hasStartingPoint ? (
             <Icon
               name="checkmark-circle-2"
               width={33}

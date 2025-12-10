@@ -1014,6 +1014,8 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
+  - react-native-maps (1.18.0):
+    - React-Core
   - react-native-pager-view (6.9.1):
     - DoubleConversion
     - glog
@@ -1405,6 +1407,7 @@ DEPENDENCIES:
   - React-Mapbuffer (from `../node_modules/react-native/ReactCommon`)
   - "react-native-blur (from `../node_modules/@react-native-community/blur`)"
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
+  - react-native-maps (from `../node_modules/react-native-maps`)
   - react-native-pager-view (from `../node_modules/react-native-pager-view`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
   - react-native-webview (from `../node_modules/react-native-webview`)
@@ -1517,6 +1520,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-community/blur"
   react-native-image-picker:
     :path: "../node_modules/react-native-image-picker"
+  react-native-maps:
+    :path: "../node_modules/react-native-maps"
   react-native-pager-view:
     :path: "../node_modules/react-native-pager-view"
   react-native-safe-area-context:
@@ -1621,6 +1626,7 @@ SPEC CHECKSUMS:
   React-Mapbuffer: 409362599889c4d2afef1ea8e00af934f3655025
   react-native-blur: ea0f2cd4d0a737885d4d0b5da493877f697afcc1
   react-native-image-picker: f5147edf96d2cdb4c157eda701b19e750ce14b5d
+  react-native-maps: 3b0c8378ff774053bdd8954c820e987fdd7b4d72
   react-native-pager-view: eea83249a6a479e36351281e158be0dec409550a
   react-native-safe-area-context: 758e894ca5a9bd1868d2a9cfbca7326a2b6bf9dc
   react-native-webview: de3723930a98aeead146100795435d394c8e5539
@@ -1658,6 +1664,6 @@ SPEC CHECKSUMS:
   SocketRocket: abac6f5de4d4d62d24e11868d7a2f427e0ef940d
   Yoga: bc3a8b14c0cd8d1914baf6aba1106df6457d8f1d
 
-PODFILE CHECKSUM: 5fdd87ca83f7e0932cb5799e962f978dff0b461b
+PODFILE CHECKSUM: eef5821e6874a5010623d626d88bc340ad01f885
 
 COCOAPODS: 1.16.2

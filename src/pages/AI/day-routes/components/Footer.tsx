@@ -31,9 +31,7 @@ export const Footer = ({
           </TouchableOpacity>
           <TouchableOpacity
             style={[styles.footerButton, {marginLeft: 15}]}
-            onPress={() =>
-              navigation.navigate('detail', {dayNumber: day, cardId})
-            }>
+            onPress={() => navigation.navigate('detail-route')}>
             <Text style={styles.buttonText}>Save</Text>
           </TouchableOpacity>
         </View>
