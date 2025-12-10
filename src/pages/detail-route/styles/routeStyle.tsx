@@ -78,14 +78,58 @@ export const styles = StyleSheet.create({
     transform: [{scale: 1.05}],
   },
   dayBadge: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: 6,
-    paddingVertical: 2,
+    // alignSelf: 'flex-start', // 改为填满或者两端对齐
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 8,
+    paddingVertical: 4,
     borderRadius: 6,
+    width: '100%', // 占满卡片顶部宽度
   },
   dayBadgeText: {
-    fontSize: 10,
+    fontSize: 12, // 稍微调大一点
     fontWeight: 'bold',
+  },
+  weatherBadgeBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fff', // 改为纯白背景，更明显
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    borderRadius: 12, // 更圆润的胶囊形状
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 1},
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2, // 增加立体感
+  },
+  weatherBanner: {
+    position: 'absolute',
+    top: Platform.OS === 'ios' ? 100 : 70,
+    alignSelf: 'center',
+    zIndex: 100,
+    width: width * 0.9,
+    backgroundColor: 'rgba(44, 62, 80, 0.95)', // 改为深蓝灰色，与地图形成强对比
+    borderRadius: 16,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 4},
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 10,
+    // borderWidth: 1, // 去掉边框
+    // borderColor: '#FFE082',
+  },
+  bannerContent: {
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  bannerText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: '#fff', // 白色文字
   },
   dayInfo: {
     marginTop: 4,
@@ -196,5 +240,139 @@ export const styles = StyleSheet.create({
     fontSize: 10,
     color: '#888',
     fontWeight: '600',
+  },
+  // 右侧悬浮按钮
+  floatingButton: {
+    position: 'absolute',
+    top: 110, // Header 下方
+    right: 20,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#fff',
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 4},
+    shadowOpacity: 0.15,
+    shadowRadius: 8,
+    elevation: 6,
+    zIndex: 15,
+  },
+  // 社区卡片容器
+  communityCardWrapper: {
+    position: 'absolute',
+    top: 100,
+    left: 0,
+    right: 0,
+    zIndex: 25, // 高于 BottomSheet 和 Map
+  },
+  communityScrollContent: {
+    paddingHorizontal: 20,
+    paddingBottom: 20, // 给阴影留空间
+    paddingTop: 10, // 给顶部留一点空间
+  },
+  // 社区卡片
+  communityCard: {
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    padding: 16,
+    width: width - 60, // 设定固定宽度
+    marginRight: 15, // 卡片间距
+    shadowColor: '#4A90E2', // 蓝色阴影
+    shadowOffset: {width: 0, height: 8},
+    shadowOpacity: 0.2,
+    shadowRadius: 16,
+    elevation: 10,
+    borderWidth: 1,
+    borderColor: '#E3F2FD',
+  },
+  // 卡片头部
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  userInfo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  userAvatar: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 2,
+    borderColor: '#E3F2FD',
+    marginRight: 10,
+  },
+  userName: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    color: '#333',
+  },
+  userBadge: {
+    fontSize: 10,
+    color: '#4A90E2',
+    backgroundColor: '#E3F2FD',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+    marginTop: 2,
+    alignSelf: 'flex-start',
+  },
+  // 关闭按钮
+  closeButton: {
+    padding: 6,
+    backgroundColor: '#F7F9FC', // 极浅的灰色背景
+    borderRadius: 15, // 圆形
+  },
+  // 卡片内容
+  cardContentText: {
+    fontSize: 13,
+    color: '#555',
+    lineHeight: 20,
+    marginBottom: 12,
+  },
+  // 图片区域
+  cardImages: {
+    flexDirection: 'row',
+    marginBottom: 12,
+  },
+  postImage: {
+    width: 80,
+    height: 80,
+    borderRadius: 8,
+    marginRight: 8,
+    backgroundColor: '#f0f0f0',
+  },
+  // 推荐模块
+  recommendationBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F5F9FF',
+    padding: 10,
+    borderRadius: 10,
+    borderLeftWidth: 3,
+    borderLeftColor: '#4A90E2',
+  },
+  recommendationIcon: {
+    marginRight: 10,
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 6,
+  },
+  recommendationInfo: {
+    flex: 1,
+  },
+  recommendationTitle: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: '#333',
+  },
+  recommendationDesc: {
+    fontSize: 10,
+    color: '#666',
+    marginTop: 2,
   },
 });

@@ -1,10 +1,12 @@
 import React, {useState, useRef, useEffect, useMemo} from 'react';
-import {View, Text, TouchableOpacity, ScrollView, Platform} from 'react-native';
+import {View, Text, TouchableOpacity, ScrollView, Animated} from 'react-native';
 import MapView, {Marker, Polyline, PROVIDER_DEFAULT} from 'react-native-maps';
 import {Icon} from '@ui-kitten/components';
 import BottomSheet, {BottomSheetFlatList} from '@gorhom/bottom-sheet';
 import {styles, SNAP_INTERVAL} from './styles/routeStyle';
 import {DetailItem} from './components/detailItem';
+import {CommunityCard} from './components/communityCard';
+import {ScrollCard} from './components/scrollCard';
 
 // 巴黎行程 Mock 数据
 const MOCK_TRIPS = [
@@ -13,6 +15,11 @@ const MOCK_TRIPS = [
     date: '10/24',
     title: 'Paris Art Tour',
     color: '#4A90E2', // 蓝色
+    weather: {
+      temp: '14℃~20℃',
+      tips: '微风不燥，适合逛博物馆 🎨',
+      icon: 'sun-outline',
+    },
     locations: [
       {
         id: '1-1',
@@ -41,6 +48,11 @@ const MOCK_TRIPS = [
     date: '10/25',
     title: 'City Landmarks',
     color: '#E74C3C', // 红色
+    weather: {
+      temp: '12℃~18℃',
+      tips: '有小雨，记得带伞哦 ☔️',
+      icon: 'umbrella-outline',
+    },
     locations: [
       {
         id: '2-1',
@@ -67,6 +79,11 @@ const MOCK_TRIPS = [
     date: '10/26',
     title: 'Historic Walk',
     color: '#F1C40F', // 黄色
+    weather: {
+      temp: '10℃~16℃',
+      tips: '多云转晴，记得穿件外套 🧥',
+      icon: 'sun-outline',
+    },
     locations: [
       {
         id: '3-1',
@@ -95,10 +112,33 @@ export const DetailRoute = ({navigation}): React.ReactElement => {
   const mapRef = useRef<MapView>(null);
   const scrollViewRef = useRef<ScrollView>(null);
   const bottomSheetRef = useRef<BottomSheet>(null);
+  const isFirstRender = useRef(true);
   const [selectedDay, setSelectedDay] = useState(1);
+  const [showCommunityCard, setShowCommunityCard] = useState(false);
+  const [bannerVisible, setBannerVisible] = useState(false);
+  const [bannerData, setBannerData] = useState({temp: '', tips: ''});
+  const fadeAnim = useRef(new Animated.Value(0)).current;
 
   // BottomSheet 的档位：初始显示 15%，展开显示 50% 和 90%
   const snapPoints = useMemo(() => ['15%', '50%', '90%'], []);
+
+  const showWeatherBanner = weather => {
+    setBannerData(weather);
+    setBannerVisible(true);
+    Animated.timing(fadeAnim, {
+      toValue: 1,
+      duration: 300,
+      useNativeDriver: true,
+    }).start();
+
+    setTimeout(() => {
+      Animated.timing(fadeAnim, {
+        toValue: 0,
+        duration: 300,
+        useNativeDriver: true,
+      }).start(() => setBannerVisible(false));
+    }, 5000);
+  };
 
   // 根据选中的天数，移动地图视角并滚动底部列表
   useEffect(() => {
@@ -122,11 +162,15 @@ export const DetailRoute = ({navigation}): React.ReactElement => {
     }
 
     // 3. 底部抽屉弹跳提示动画
-    // 先跳到一个稍高的位置 (20%)，然后回落到初始档位 (index 0)
-    bottomSheetRef.current?.snapToPosition('20%');
-    setTimeout(() => {
-      bottomSheetRef.current?.snapToIndex(0);
-    }, 350);
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+    } else {
+      // 先跳到一个稍高的位置 (20%)，然后回落到初始档位 (index 0)
+      bottomSheetRef.current?.snapToPosition('20%');
+      setTimeout(() => {
+        bottomSheetRef.current?.snapToIndex(0);
+      }, 350);
+    }
   }, [selectedDay]);
 
   const handleDayPress = (day: number) => {
@@ -135,8 +179,41 @@ export const DetailRoute = ({navigation}): React.ReactElement => {
 
   const currentTrip = MOCK_TRIPS.find(t => t.day === selectedDay);
 
+  const renderCommunityCard = () => {
+    if (!showCommunityCard) return null;
+    return <CommunityCard setShowCommunityCard={setShowCommunityCard} />;
+  };
+
+  const renderWeatherBanner = () => {
+    if (!bannerVisible) return null;
+    return (
+      <Animated.View
+        style={[
+          styles.weatherBanner,
+          {
+            opacity: fadeAnim,
+            transform: [
+              {
+                translateY: fadeAnim.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [-50, 0],
+                }),
+              },
+            ],
+          },
+        ]}>
+        <View style={styles.bannerContent}>
+          <Text style={styles.bannerText}>
+            {bannerData.temp}，{bannerData.tips}
+          </Text>
+        </View>
+      </Animated.View>
+    );
+  };
+
   return (
     <View style={styles.container}>
+      {renderWeatherBanner()}
       <MapView
         ref={mapRef}
         style={styles.map}
@@ -192,51 +269,30 @@ export const DetailRoute = ({navigation}): React.ReactElement => {
         <Text style={styles.headerTitle}>Paris Trip</Text>
       </View>
 
+      {/* 右侧悬浮按钮 */}
+      <TouchableOpacity
+        style={styles.floatingButton}
+        onPress={() => setShowCommunityCard(!showCommunityCard)}>
+        <Icon
+          name="message-circle-outline"
+          width={24}
+          height={24}
+          fill="#4A90E2"
+        />
+      </TouchableOpacity>
+
+      {/* 社区卡片 */}
+      {renderCommunityCard()}
+
       {/* 底部行程天数列表 (位置调整为 bottom: 165) */}
       <View style={[styles.drawerContainer, {bottom: 165}]}>
-        <ScrollView
-          ref={scrollViewRef}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.drawerContent}>
-          {MOCK_TRIPS.map(trip => {
-            const isSelected = trip.day === selectedDay;
-            return (
-              <TouchableOpacity
-                key={trip.day}
-                onPress={() => handleDayPress(trip.day)}
-                style={[
-                  styles.dayCard,
-                  isSelected && styles.selectedDayCard,
-                  {borderColor: isSelected ? trip.color : 'transparent'},
-                ]}>
-                <View
-                  style={[
-                    styles.dayBadge,
-                    {backgroundColor: isSelected ? trip.color : '#f0f0f0'},
-                  ]}>
-                  <Text
-                    style={[
-                      styles.dayBadgeText,
-                      {color: isSelected ? '#fff' : '#666'},
-                    ]}>
-                    Day {trip.day}
-                  </Text>
-                </View>
-                <View style={styles.dayInfo}>
-                  <Text style={styles.dayDate}>{trip.date}</Text>
-                  <Text
-                    style={[
-                      styles.dayTitle,
-                      {color: isSelected ? '#000' : '#999'},
-                    ]}>
-                    {trip.title}
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            );
-          })}
-        </ScrollView>
+        <ScrollCard
+          scrollViewRef={scrollViewRef}
+          selectedDay={selectedDay}
+          handleDayPress={handleDayPress}
+          showWeatherBanner={showWeatherBanner}
+          MOCK_TRIPS={MOCK_TRIPS}
+        />
       </View>
 
       {/* Bottom Sheet 组件 */}
@@ -247,7 +303,7 @@ export const DetailRoute = ({navigation}): React.ReactElement => {
           left: 0,
           right: 0,
           bottom: 0,
-          zIndex: 20,
+          zIndex: 999,
         }}
         pointerEvents="box-none">
         <BottomSheet
