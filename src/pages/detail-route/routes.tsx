@@ -1,4 +1,4 @@
-import React, {useState, useRef, useEffect, useMemo} from 'react';
+import React, {useState, useRef, useEffect, useMemo, useCallback} from 'react';
 import {View, Text, TouchableOpacity, ScrollView, Animated} from 'react-native';
 import MapView, {Marker, Polyline, PROVIDER_DEFAULT} from 'react-native-maps';
 import {Icon} from '@ui-kitten/components';
@@ -7,106 +7,8 @@ import {styles, SNAP_INTERVAL} from './styles/routeStyle';
 import {DetailItem} from './components/detailItem';
 import {CommunityCard} from './components/communityCard';
 import {ScrollCard} from './components/scrollCard';
-
-// 巴黎行程 Mock 数据
-const MOCK_TRIPS = [
-  {
-    day: 1,
-    date: '10/24',
-    title: 'Paris Art Tour',
-    color: '#4A90E2', // 蓝色
-    weather: {
-      temp: '14℃~20℃',
-      tips: '微风不燥，适合逛博物馆 🎨',
-      icon: 'sun-outline',
-    },
-    locations: [
-      {
-        id: '1-1',
-        name: 'Louvre Museum',
-        coordinate: {latitude: 48.8606, longitude: 2.3376},
-        description: "World's largest art museum",
-      },
-      {
-        id: '1-2',
-        name: 'Tuileries Garden',
-        coordinate: {latitude: 48.8635, longitude: 2.3275},
-        description:
-          'Public garden between the Louvre and Place de la Concorde',
-      },
-      {
-        id: '1-3',
-        name: 'Orsay Museum',
-        coordinate: {latitude: 48.8599, longitude: 2.3265},
-        description:
-          'Museum mainly holding French art dating from 1848 to 1914',
-      },
-    ],
-  },
-  {
-    day: 2,
-    date: '10/25',
-    title: 'City Landmarks',
-    color: '#E74C3C', // 红色
-    weather: {
-      temp: '12℃~18℃',
-      tips: '有小雨，记得带伞哦 ☔️',
-      icon: 'umbrella-outline',
-    },
-    locations: [
-      {
-        id: '2-1',
-        name: 'Eiffel Tower',
-        coordinate: {latitude: 48.8584, longitude: 2.2945},
-        description: 'Wrought-iron lattice tower on the Champ de Mars',
-      },
-      {
-        id: '2-2',
-        name: 'Arc de Triomphe',
-        coordinate: {latitude: 48.8738, longitude: 2.295},
-        description: 'One of the most famous monuments in Paris',
-      },
-      {
-        id: '2-3',
-        name: 'Champs-Élysées',
-        coordinate: {latitude: 48.8698, longitude: 2.3075},
-        description: 'Avenue known for its theatres, cafés, and luxury shops',
-      },
-    ],
-  },
-  {
-    day: 3,
-    date: '10/26',
-    title: 'Historic Walk',
-    color: '#F1C40F', // 黄色
-    weather: {
-      temp: '10℃~16℃',
-      tips: '多云转晴，记得穿件外套 🧥',
-      icon: 'sun-outline',
-    },
-    locations: [
-      {
-        id: '3-1',
-        name: 'Notre-Dame',
-        coordinate: {latitude: 48.8529, longitude: 2.35},
-        description: 'Medieval Catholic cathedral on the Île de la Cité',
-      },
-      {
-        id: '3-2',
-        name: 'Sainte-Chapelle',
-        coordinate: {latitude: 48.8554, longitude: 2.345},
-        description: 'Royal chapel in the Gothic style',
-      },
-      {
-        id: '3-3',
-        name: 'Pantheon',
-        coordinate: {latitude: 48.8462, longitude: 2.3464},
-        description:
-          'A mausoleum containing the remains of distinguished French citizens',
-      },
-    ],
-  },
-];
+import {getAllRoutes} from '../../api';
+import {MOCK_TRIPS, Trip} from './mockData';
 
 export const DetailRoute = ({navigation}): React.ReactElement => {
   const mapRef = useRef<MapView>(null);
@@ -114,6 +16,7 @@ export const DetailRoute = ({navigation}): React.ReactElement => {
   const bottomSheetRef = useRef<BottomSheet>(null);
   const isFirstRender = useRef(true);
   const [selectedDay, setSelectedDay] = useState(1);
+  const [trips, setTrips] = useState<Trip[]>(MOCK_TRIPS);
   const [showCommunityCard, setShowCommunityCard] = useState(false);
   const [bannerVisible, setBannerVisible] = useState(false);
   const [bannerData, setBannerData] = useState({temp: '', tips: ''});
@@ -140,9 +43,57 @@ export const DetailRoute = ({navigation}): React.ReactElement => {
     }, 5000);
   };
 
+  // 获取当前选中天数的行程路线
+  useEffect(() => {
+    const fetchRoutes = async () => {
+      const tripIndex = trips.findIndex(t => t.day === selectedDay);
+      if (tripIndex === -1) return;
+
+      const trip = trips[tripIndex];
+      const updatedLocations = [...trip.locations];
+      let hasUpdates = false;
+
+      // 遍历地点，获取相邻地点之间的路线
+      for (let i = 0; i < trip.locations.length - 1; i++) {
+        // 如果已经有路线信息，且不为空，则跳过
+        if (
+          updatedLocations[i].routes &&
+          updatedLocations[i].routes!.length > 0
+        ) {
+          continue;
+        }
+
+        const current = trip.locations[i];
+        const next = trip.locations[i + 1];
+
+        const startLoc = `${current.coordinate.longitude},${current.coordinate.latitude}`;
+        const endLoc = `${next.coordinate.longitude},${next.coordinate.latitude}`;
+
+        try {
+          // 获取路线，这里传入 '北京' 作为城市
+          const routes = await getAllRoutes(startLoc, endLoc, '北京');
+          if (routes && routes.length > 0) {
+            updatedLocations[i] = {...updatedLocations[i], routes};
+            hasUpdates = true;
+          }
+        } catch (error) {
+          console.error('Fetch routes error:', error);
+        }
+      }
+
+      if (hasUpdates) {
+        const newTrips = [...trips];
+        newTrips[tripIndex] = {...trip, locations: updatedLocations};
+        setTrips(newTrips);
+      }
+    };
+
+    fetchRoutes();
+  }, [selectedDay]);
+
   // 根据选中的天数，移动地图视角并滚动底部列表
   useEffect(() => {
-    const trip = MOCK_TRIPS.find(t => t.day === selectedDay);
+    const trip = trips.find(t => t.day === selectedDay);
 
     // 1. 移动地图视角
     if (trip && trip.locations.length > 0 && mapRef.current) {
@@ -171,13 +122,13 @@ export const DetailRoute = ({navigation}): React.ReactElement => {
         bottomSheetRef.current?.snapToIndex(0);
       }, 350);
     }
-  }, [selectedDay]);
+  }, [selectedDay]); // 注意：这里不要依赖 trips，否则会循环调用
 
   const handleDayPress = (day: number) => {
     setSelectedDay(day);
   };
 
-  const currentTrip = MOCK_TRIPS.find(t => t.day === selectedDay);
+  const currentTrip = trips.find(t => t.day === selectedDay);
 
   const renderCommunityCard = () => {
     if (!showCommunityCard) return null;
@@ -219,13 +170,13 @@ export const DetailRoute = ({navigation}): React.ReactElement => {
         style={styles.map}
         provider={PROVIDER_DEFAULT}
         initialRegion={{
-          latitude: 48.8566,
-          longitude: 2.3522,
+          latitude: 39.918058,
+          longitude: 116.397026,
           latitudeDelta: 0.1,
           longitudeDelta: 0.1,
         }}>
         {/* 渲染所有路线 */}
-        {MOCK_TRIPS.map(trip => {
+        {trips.map(trip => {
           const isSelected = trip.day === selectedDay;
           return (
             <React.Fragment key={trip.day}>
@@ -266,7 +217,7 @@ export const DetailRoute = ({navigation}): React.ReactElement => {
           style={styles.backButton}>
           <Icon name="arrow-back" width={24} height={24} fill="#000" />
         </TouchableOpacity>
-        <Text style={styles.headerTitle}>Paris Trip</Text>
+        <Text style={styles.headerTitle}>Beijing Trip</Text>
       </View>
 
       {/* 右侧悬浮按钮 */}
@@ -291,7 +242,7 @@ export const DetailRoute = ({navigation}): React.ReactElement => {
           selectedDay={selectedDay}
           handleDayPress={handleDayPress}
           showWeatherBanner={showWeatherBanner}
-          MOCK_TRIPS={MOCK_TRIPS}
+          MOCK_TRIPS={trips}
         />
       </View>
 
@@ -335,6 +286,8 @@ export const DetailRoute = ({navigation}): React.ReactElement => {
                   index={index}
                   isLast={index === (currentTrip?.locations.length || 0) - 1}
                   color={currentTrip?.color || '#000'}
+                  imageUrl={item.image || ''}
+                  routes={item.routes}
                 />
               )}
               contentContainerStyle={styles.listContent}

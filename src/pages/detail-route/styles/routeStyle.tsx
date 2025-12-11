@@ -211,9 +211,130 @@ export const styles = StyleSheet.create({
   },
   detailContent: {
     flex: 1,
+    flexDirection: 'row',
     backgroundColor: '#f9f9f9',
     borderRadius: 12,
     padding: 12,
+  },
+  // 新增样式
+  // 1. Starting Point 样式
+  startCard: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#1E88E5', // 深蓝色
+    borderRadius: 12,
+    padding: 15,
+    shadowColor: '#1E88E5',
+    shadowOffset: {width: 0, height: 4},
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 6,
+  },
+  startDesc: {
+    fontSize: 12,
+    color: 'rgba(255,255,255,0.8)',
+    marginTop: 2,
+  },
+
+  // 2. Dining 样式
+  diningCard: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#E3F2FD', // 浅蓝色背景
+    borderRadius: 12,
+    padding: 12,
+    borderLeftWidth: 4,
+    borderLeftColor: '#2196F3', // 左侧深色条
+  },
+  diningContent: {
+    flex: 1,
+    marginLeft: 10,
+  },
+  diningTitle: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: '#1565C0', // 深蓝文字
+  },
+  diningDesc: {
+    fontSize: 12,
+    color: '#546E7A',
+    marginTop: 2,
+  },
+
+  // 3. Photo Spot 样式
+  photoCard: {
+    flex: 1,
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 10,
+    borderWidth: 1.5,
+    // borderColor: '#81D4FA', // 亮蓝色边框
+    borderColor: '#26C6DA', // 亮蓝色边框
+    borderStyle: 'dashed', // 虚线边框
+  },
+  photoInner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  photoImage: {
+    width: 65,
+    height: 65,
+    borderRadius: 8,
+    marginRight: 10,
+    backgroundColor: '#f0f0f0',
+  },
+  showPhotoWall: {
+    position: 'absolute',
+    top: -10,
+    right: -5,
+    zIndex: 20,
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    width: 24,
+    height: 24,
+    justifyContent: 'center',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
+    elevation: 5,
+    borderWidth: 1,
+    borderColor: '#f0f0f0',
+  },
+  photoContent: {
+    flex: 1,
+  },
+  photoTitle: {
+    fontSize: 14,
+    fontWeight: 'bold',
+    // color: '#0277BD',
+    color: '#26C6DA',
+  },
+  photoTag: {
+    alignSelf: 'flex-start',
+    backgroundColor: '#E1F5FE',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+    marginTop: 4,
+  },
+  photoTagText: {
+    fontSize: 10,
+    color: '#0288D1',
+  },
+
+  detailImage: {
+    width: 90,
+    height: 90,
+    borderRadius: 8,
+    marginRight: 12,
+  },
+  detailContentContainer: {
+    flex: 1,
+    // justifyContent: 'space-around',
   },
   detailTitle: {
     fontSize: 15,
@@ -241,6 +362,168 @@ export const styles = StyleSheet.create({
     color: '#888',
     fontWeight: '600',
   },
+  // --- 新增卡片样式 ---
+  // 1. Starting Point 卡片
+  startCardContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    padding: 16,
+    // 左侧彩色条由内部 View 实现
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 4,
+    overflow: 'hidden', // 确保左侧条不溢出
+  },
+  startColorBar: {
+    position: 'absolute',
+    left: 0,
+    top: 0,
+    bottom: 0,
+    width: 6,
+  },
+  startContent: {
+    marginLeft: 12,
+    flex: 1,
+  },
+  startTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: '#333',
+    marginBottom: 4,
+  },
+  startSubtitle: {
+    fontSize: 12,
+    color: '#666',
+    marginBottom: 4,
+  },
+  startTimeBadge: {
+    alignSelf: 'flex-start',
+    // backgroundColor: '#F5F5F5',
+    backgroundColor: '#FFF8E1',
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 4,
+  },
+  startTimeText: {
+    fontSize: 10,
+    // color: '#888',
+    color: '#AFB42B',
+    // color: '#FFC107',
+    fontWeight: '600',
+  },
+
+  // 2. Dining 卡片 - 丰富版
+  diningCardContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 12,
+    shadowColor: '#000',
+    shadowOffset: {width: 0, height: 2},
+    shadowOpacity: 0.05,
+    shadowRadius: 6,
+    elevation: 3,
+    borderWidth: 1,
+    borderColor: '#f0f0f0',
+  },
+  diningImage: {
+    width: 80,
+    height: 80,
+    borderRadius: 8,
+    marginRight: 12,
+  },
+  diningHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  diningRatingRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 4,
+  },
+  diningPrice: {
+    fontSize: 12,
+    color: '#666',
+    marginLeft: 8,
+  },
+  diningTagsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    marginTop: 6,
+  },
+  diningDishTag: {
+    backgroundColor: '#FFF3E0',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 4,
+    marginRight: 6,
+    marginBottom: 4,
+  },
+  diningDishText: {
+    fontSize: 10,
+    color: '#FF9800',
+  },
+
+  // 3. Photo Spot 卡片 - 滑动版
+  photoCardContainer: {
+    flex: 1,
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 12,
+    borderWidth: 1,
+    borderColor: '#E1F5FE',
+    shadowColor: '#81D4FA',
+    shadowOffset: {width: 0, height: 4},
+    shadowOpacity: 0.15,
+    shadowRadius: 8,
+    elevation: 4,
+  },
+  photoHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginBottom: 10,
+  },
+  // photoTitle: {
+  //   fontSize: 15,
+  //   fontWeight: 'bold',
+  //   color: '#0288D1',
+  //   flex: 1,
+  // },
+  photoBadge: {
+    backgroundColor: '#E0F2F1',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 12,
+  },
+  photoBadgeText: {
+    fontSize: 10,
+    color: '#009688',
+    fontWeight: 'bold',
+  },
+  photoScrollContent: {
+    paddingRight: 10,
+  },
+  photoScrollImage: {
+    width: 120,
+    height: 90,
+    borderRadius: 8,
+    marginRight: 10,
+    backgroundColor: '#f0f0f0',
+  },
+  photoDesc: {
+    fontSize: 12,
+    color: '#666',
+    marginTop: 8,
+    lineHeight: 16,
+  },
+
   // 右侧悬浮按钮
   floatingButton: {
     position: 'absolute',
