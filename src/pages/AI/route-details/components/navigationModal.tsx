@@ -1,9 +1,7 @@
 import {Modal} from '@ui-kitten/components';
 import React, {useEffect, useRef} from 'react';
-import {View, Text, TouchableOpacity, Animated, Dimensions} from 'react-native';
+import {View, Text, TouchableOpacity, Animated} from 'react-native';
 import {styles} from '../detailStyle';
-
-const {height} = Dimensions.get('window');
 
 /**
  * 导航 APP 选择弹窗（底部弹出样式，带滑动动画）
@@ -37,7 +35,7 @@ export const NavigationModal = ({
     if (visible) {
       // 显示动画：滑到底部位置
       Animated.spring(slideAnim, {
-        toValue: 250,
+        toValue: 240,
         useNativeDriver: true,
         tension: 65, // 弹簧张力
         friction: 11, // 摩擦力
@@ -105,7 +103,7 @@ export const NavigationModal = ({
           </View>
         </View>
 
-        {/* 取消按钮 - 独立卡片 */}
+        {/* 取消按钮 */}
         <TouchableOpacity
           style={styles.actionSheetCancelButton}
           onPress={onClose}

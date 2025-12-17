@@ -181,26 +181,29 @@ export const styles = StyleSheet.create({
     margin: 0,
   },
   navigationActionSheet: {
-    width: width * 0.95,
+    width: width * 0.99,
     backgroundColor: 'transparent',
     paddingHorizontal: 10,
     paddingBottom: Platform.OS === 'ios' ? 34 : 10, // iOS 安全区域
   },
-  // 主内容区域（包含标题和选项列表）
+  // 主内容区域
   actionSheetMainContent: {
     backgroundColor: 'white',
     borderRadius: 14,
-    marginBottom: 8, // 与取消按钮的间距
+    marginBottom: 10, // 与取消按钮的间距
     overflow: 'hidden',
   },
   actionSheetHeader: {
-    backgroundColor: '#f9f9f9',
-    paddingVertical: 12,
+    backgroundColor: 'white',
+    paddingVertical: 15,
     borderBottomWidth: 0.5,
-    borderBottomColor: '#d1d1d6',
+    borderBottomColor: '#ebebeb',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   actionSheetTitle: {
-    fontSize: 13,
+    fontSize: 14,
+    fontWeight: '500',
     color: '#8e8e93',
     textAlign: 'center',
   },
@@ -208,11 +211,11 @@ export const styles = StyleSheet.create({
     backgroundColor: 'white',
   },
   actionSheetItem: {
-    paddingVertical: 16,
+    paddingVertical: 18,
     paddingHorizontal: 20,
     backgroundColor: 'white',
     borderBottomWidth: 0.5,
-    borderBottomColor: '#d1d1d6',
+    borderBottomColor: '#ebebeb',
   },
   actionSheetLastItem: {
     borderBottomWidth: 0, // 最后一项不显示底部边框
@@ -221,17 +224,18 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
   },
   actionSheetItemText: {
-    fontSize: 20,
-    color: '#000',
+    fontSize: 18,
+    color: '#007AFF',
     textAlign: 'center',
+    fontWeight: '400',
   },
   actionSheetItemStatus: {
-    fontSize: 15,
+    fontSize: 14,
     color: '#8e8e93',
   },
   actionSheetItemSubtitle: {
-    fontSize: 13,
-    color: '#007AFF',
+    fontSize: 12,
+    color: '#8e8e93',
     marginTop: 4,
     textAlign: 'center',
   },
@@ -239,7 +243,7 @@ export const styles = StyleSheet.create({
   actionSheetCancelButton: {
     backgroundColor: 'white',
     borderRadius: 14,
-    paddingVertical: 16,
+    paddingVertical: 18,
   },
   actionSheetCancelText: {
     fontSize: 20,

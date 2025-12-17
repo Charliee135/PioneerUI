@@ -283,6 +283,7 @@ export const DetailRoute = ({navigation}): React.ReactElement => {
               renderItem={({item, index}) => (
                 <DetailItem
                   item={item}
+                  navigation={navigation}
                   index={index}
                   isLast={index === (currentTrip?.locations.length || 0) - 1}
                   color={currentTrip?.color || '#000'}

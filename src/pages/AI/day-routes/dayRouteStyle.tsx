@@ -17,6 +17,8 @@ export const styles = StyleSheet.create({
     flex: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
+    zIndex: 20,
+    elevation: 20,
   },
   menuRight: {
     justifyContent: 'flex-end',
@@ -195,6 +197,8 @@ export const styles = StyleSheet.create({
     position: 'absolute',
     right: 0,
     top: 0,
+    zIndex: 1000,
+    elevation: 20,
   },
   background: {
     position: 'absolute',
@@ -203,6 +207,7 @@ export const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     backgroundColor: 'black',
+    zIndex: 999,
   },
   BudgetContainer: {
     position: 'absolute',

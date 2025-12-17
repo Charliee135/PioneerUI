@@ -66,7 +66,10 @@ const Carousel3D = ({photos = []}) => {
   const panResponder = useRef(
     PanResponder.create({
       onStartShouldSetPanResponder: () => true,
-      onMoveShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: (_, {dx, dy}) => {
+        // 只有当水平滑动距离大于垂直滑动距离，且水平滑动距离大于10时，才接管手势
+        return Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10;
+      },
       onPanResponderGrant: () => {
         stopAutoScroll();
       },

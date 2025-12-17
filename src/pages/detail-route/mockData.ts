@@ -8,19 +8,6 @@ export enum LocationType {
   PHOTO_SPOT = 'PHOTO_SPOT', // 打卡点
 }
 
-export interface Trip {
-  day: number;
-  date: string;
-  title: string;
-  color: string;
-  weather: {
-    temp: string;
-    tips: string;
-    icon: string;
-  };
-  locations: Location[];
-}
-
 export interface Location {
   id: string;
   name: string;
@@ -37,6 +24,25 @@ export interface Location {
   gallery?: any[];
   // 起点字段
   departureTime?: string;
+  // 景点字段
+  remarks?: {id: number; text: string};
+  checklist?: {
+    title: string;
+    items: {id: number; value: string}[];
+  };
+}
+
+export interface Trip {
+  day: number;
+  date: string;
+  title: string;
+  color: string;
+  weather: {
+    temp: string;
+    tips: string;
+    icon: string;
+  };
+  locations: Location[];
 }
 
 export const MOCK_TRIPS: Trip[] = [
@@ -67,6 +73,20 @@ export const MOCK_TRIPS: Trip[] = [
         description: '中国最大的古代文化艺术博物馆',
         image: require('../../../assets/Image/BgImg/WechatIMG3152.jpeg'),
         type: LocationType.ATTRACTION,
+        remarks: {
+          id: 1,
+          text: '故宫博物院是世界上最大的古代文化艺术博物馆之一',
+        },
+        checklist: {
+          title: '故宫博物院打卡清单',
+          items: [
+            {id: 1, value: '雨伞'},
+            {id: 2, value: '充电宝'},
+            {id: 3, value: '防晒霜'},
+            {id: 4, value: '身份证'},
+            {id: 5, value: '记得提前预定餐厅！！！！！！'},
+          ],
+        },
       },
       {
         id: '1-1-food',
@@ -86,6 +106,20 @@ export const MOCK_TRIPS: Trip[] = [
         description: '位于故宫北面，可俯瞰故宫全景',
         image: require('../../../assets/Image/BgImg/WechatIMG3152.jpeg'),
         type: LocationType.ATTRACTION,
+        remarks: {
+          id: 1,
+          text: '故宫博物院是世界上最大的古代文化艺术博物馆之一',
+        },
+        checklist: {
+          title: '故宫博物院打卡清单',
+          items: [
+            {id: 1, value: '雨伞'},
+            {id: 2, value: '充电宝'},
+            {id: 3, value: '防晒霜'},
+            {id: 4, value: '身份证'},
+            {id: 5, value: '记得提前预定餐厅！！！！！！'},
+          ],
+        },
       },
       {
         id: '1-3',
@@ -94,6 +128,20 @@ export const MOCK_TRIPS: Trip[] = [
         description: '中国现存最古老、最完整、最具综合性和代表性的皇家园林之一',
         image: require('../../../assets/Image/BgImg/WechatIMG3152.jpeg'),
         type: LocationType.ATTRACTION,
+        remarks: {
+          id: 1,
+          text: '故宫博物院是世界上最大的古代文化艺术博物馆之一',
+        },
+        checklist: {
+          title: '故宫博物院打卡清单',
+          items: [
+            {id: 1, value: '雨伞'},
+            {id: 2, value: '充电宝'},
+            {id: 3, value: '防晒霜'},
+            {id: 4, value: '身份证'},
+            {id: 5, value: '记得提前预定餐厅！！！！！！'},
+          ],
+        },
       },
     ],
   },
@@ -124,6 +172,20 @@ export const MOCK_TRIPS: Trip[] = [
         description: '北京著名的时尚潮流街区',
         image: require('../../../assets/Image/BgImg/WechatIMG3152.jpeg'),
         type: LocationType.ATTRACTION,
+        remarks: {
+          id: 1,
+          text: '故宫博物院是世界上最大的古代文化艺术博物馆之一',
+        },
+        checklist: {
+          title: '故宫博物院打卡清单',
+          items: [
+            {id: 1, value: '雨伞'},
+            {id: 2, value: '充电宝'},
+            {id: 3, value: '防晒霜'},
+            {id: 4, value: '身份证'},
+            {id: 5, value: '记得提前预定餐厅！！！！！！'},
+          ],
+        },
       },
       {
         id: '2-1-photo',
@@ -147,6 +209,20 @@ export const MOCK_TRIPS: Trip[] = [
         description: '汇集了画廊、设计室、艺术展示空间等',
         image: require('../../../assets/Image/BgImg/WechatIMG3152.jpeg'),
         type: LocationType.ATTRACTION,
+        remarks: {
+          id: 1,
+          text: '故宫博物院是世界上最大的古代文化艺术博物馆之一',
+        },
+        checklist: {
+          title: '故宫博物院打卡清单',
+          items: [
+            {id: 1, value: '雨伞'},
+            {id: 2, value: '充电宝'},
+            {id: 3, value: '防晒霜'},
+            {id: 4, value: '身份证'},
+            {id: 5, value: '记得提前预定餐厅！！！！！！'},
+          ],
+        },
       },
       {
         id: '2-3',
@@ -155,6 +231,20 @@ export const MOCK_TRIPS: Trip[] = [
         description: '2008年奥运会的主要举办地，包含鸟巢和水立方',
         image: require('../../../assets/Image/BgImg/WechatIMG3152.jpeg'),
         type: LocationType.ATTRACTION,
+        remarks: {
+          id: 1,
+          text: '故宫博物院是世界上最大的古代文化艺术博物馆之一',
+        },
+        checklist: {
+          title: '故宫博物院打卡清单',
+          items: [
+            {id: 1, value: '雨伞'},
+            {id: 2, value: '充电宝'},
+            {id: 3, value: '防晒霜'},
+            {id: 4, value: '身份证'},
+            {id: 5, value: '记得提前预定餐厅！！！！！！'},
+          ],
+        },
       },
     ],
   },
@@ -193,6 +283,35 @@ export const MOCK_TRIPS: Trip[] = [
         description: '北京著名的商业街，保留了古老风貌',
         image: require('../../../assets/Image/BgImg/WechatIMG3152.jpeg'),
         type: LocationType.ATTRACTION,
+        remarks: {
+          id: 1,
+          text: '故宫博物院是世界上最大的古代文化艺术博物馆之一',
+        },
+        checklist: {
+          title: '故宫博物院打卡清单',
+          items: [
+            {id: 1, value: '雨伞'},
+            {id: 2, value: '充电宝'},
+            {id: 3, value: '防晒霜'},
+            {id: 4, value: '身份证'},
+            {id: 5, value: '记得提前预定餐厅！！！！！！'},
+          ],
+        },
+      },
+      {
+        id: '3-1-photo',
+        name: '798艺术区',
+        coordinate: {latitude: 39.984924, longitude: 116.494287},
+        description: '汇集了画廊、设计室、艺术展示空间等',
+        image: require('../../../assets/Image/BgImg/WechatIMG3152.jpeg'),
+        type: LocationType.PHOTO_SPOT,
+        gallery: [
+          require('../../../assets/Image/BgImg/WechatIMG2332.jpeg'),
+          require('../../../assets/Image/BgImg/WechatIMG3145.jpeg'),
+          require('../../../assets/Image/BgImg/WechatIMG3151.jpeg'),
+          require('../../../assets/Image/BgImg/WechatIMG3152.jpeg'),
+          require('../../../assets/Image/BgImg/WechatIMG3595.jpeg'),
+        ],
       },
       {
         id: '3-3',
@@ -201,6 +320,20 @@ export const MOCK_TRIPS: Trip[] = [
         description: '北京城内面积最大、风貌保存最完整的一片历史街区',
         image: require('../../../assets/Image/BgImg/WechatIMG3152.jpeg'),
         type: LocationType.ATTRACTION,
+        remarks: {
+          id: 1,
+          text: '故宫博物院是世界上最大的古代文化艺术博物馆之一',
+        },
+        checklist: {
+          title: '故宫博物院打卡清单',
+          items: [
+            {id: 1, value: '雨伞'},
+            {id: 2, value: '充电宝'},
+            {id: 3, value: '防晒霜'},
+            {id: 4, value: '身份证'},
+            {id: 5, value: '记得提前预定餐厅！！！！！！'},
+          ],
+        },
       },
     ],
   },

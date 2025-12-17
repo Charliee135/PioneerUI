@@ -226,4 +226,109 @@ export const styles = StyleSheet.create({
     padding: 15,
     marginBottom: 20,
   },
+  // Photo Spots 样式
+  photoSpotContainer: {
+    marginRight: 15,
+    width: 160,
+    height: 200,
+    borderRadius: 12,
+    overflow: 'hidden',
+    position: 'relative',
+    backgroundColor: '#000', // 防止图片加载时白底
+  },
+  photoSpotImage: {
+    width: '100%',
+    height: '100%',
+    resizeMode: 'cover',
+  },
+  photoSpotOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(0,0,0,0.15)', // 稍微加深一点以便文字显示
+  },
+  // 取景框边角
+  cornerTopLeft: {
+    position: 'absolute',
+    top: 10,
+    left: 10,
+    width: 15,
+    height: 15,
+    borderTopWidth: 2,
+    borderLeftWidth: 2,
+    borderColor: 'rgba(255,255,255,0.9)',
+  },
+  cornerTopRight: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    width: 15,
+    height: 15,
+    borderTopWidth: 2,
+    borderRightWidth: 2,
+    borderColor: 'rgba(255,255,255,0.9)',
+  },
+  cornerBottomLeft: {
+    position: 'absolute',
+    bottom: 36, // 抬高以避开底部标签
+    left: 10,
+    width: 15,
+    height: 15,
+    borderBottomWidth: 2,
+    borderLeftWidth: 2,
+    borderColor: 'rgba(255,255,255,0.9)',
+  },
+  cornerBottomRight: {
+    position: 'absolute',
+    bottom: 36, // 抬高以避开底部标签
+    right: 10,
+    width: 15,
+    height: 15,
+    borderBottomWidth: 2,
+    borderRightWidth: 2,
+    borderColor: 'rgba(255,255,255,0.9)',
+  },
+  // 中心焦点
+  focusPoint: {
+    position: 'absolute',
+    top: '45%', // 稍微靠上一点
+    left: '50%',
+    width: 20,
+    height: 20,
+    marginTop: -10,
+    marginLeft: -10,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  focusLineH: {
+    width: 10,
+    height: 1,
+    backgroundColor: 'rgba(255,255,255,0.8)',
+  },
+  focusLineV: {
+    height: 10,
+    width: 1,
+    backgroundColor: 'rgba(255,255,255,0.8)',
+    position: 'absolute',
+  },
+  // 地点标签
+  locationTag: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
+    height: 32,
+    backgroundColor: 'rgba(0,0,0,0.6)',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  locationText: {
+    color: '#fff',
+    fontSize: 12,
+    fontWeight: '600',
+    marginLeft: 4,
+  },
 });

@@ -1,8 +1,8 @@
 import React, {useState, useRef, useCallback} from 'react';
-import {View, Text, SafeAreaView, ScrollView, FlatList} from 'react-native';
-import {ShowMap} from './showMap';
-import {styles} from './styles/index';
-
+import {View, FlatList, Dimensions} from 'react-native';
+import {ShowMap} from './components/showMap';
+// import {styles} from './styles/index';
+const {width} = Dimensions.get('window');
 interface StoryItem {
   id: number;
   img: any;
@@ -146,8 +146,12 @@ export const Map = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const flatListRef = useRef<FlatList>(null);
 
-  const renderItem = ({item}: {item: User; index: number}) => {
-    return <ShowMap item={item} />;
+  const renderItem = ({item, index}: {item: User; index: number}) => {
+    return (
+      <View style={{flex: 1, width: width}}>
+        <ShowMap item={item} key={index} />
+      </View>
+    );
   };
 
   const onViewableItemsChanged = useCallback(({viewableItems}) => {
@@ -161,7 +165,7 @@ export const Map = () => {
   };
 
   return (
-    <SafeAreaView>
+    <View style={{flex: 1, width: width}}>
       <FlatList
         ref={flatListRef}
         data={users}
@@ -173,19 +177,6 @@ export const Map = () => {
         viewabilityConfig={viewabilityConfig}
         keyExtractor={item => item.id}
       />
-
-      {/* 添加页面指示器 */}
-      {/* <View style={styles.paginationContainer}>
-        {users.map((_, index) => (
-          <View
-            key={index}
-            style={[
-              styles.paginationDot,
-              index === currentIndex && styles.paginationDotActive,
-            ]}
-          />
-        ))}
-      </View> */}
-    </SafeAreaView>
+    </View>
   );
 };
