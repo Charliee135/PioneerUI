@@ -6,11 +6,11 @@ import {
   View,
   Image,
   FlatList,
-  SafeAreaView,
   ScrollView,
   TouchableOpacity,
   Dimensions,
 } from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import {styles} from './styles/homeStyle';
 import {Avatar, Icon, Input} from '@ui-kitten/components';
 

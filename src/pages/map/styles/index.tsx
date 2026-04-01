@@ -1,37 +1,32 @@
 import {StyleSheet, Dimensions} from 'react-native';
 
+const {width, height} = Dimensions.get('window');
+
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
+    width: width,
   },
   pageContainer: {
-    width: Dimensions.get('window').width,
-    height: '100%',
+    flex: 1,
+    width: width,
   },
-  userName: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 8,
-  },
-  paginationContainer: {
-    flexDirection: 'row',
+  // 导航按钮
+  navButton: {
+    position: 'absolute',
+    top: height * 0.37,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: 'rgba(0, 0, 0, 0.4)',
     justifyContent: 'center',
     alignItems: 'center',
-    position: 'absolute',
-    bottom: 20,
-    width: '100%',
+    zIndex: 100,
   },
-  paginationDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: '#ccc',
-    marginHorizontal: 4,
+  navButtonLeft: {
+    left: 12,
   },
-  paginationDotActive: {
-    backgroundColor: '#007AFF',
-    width: 12,
-    height: 12,
-    borderRadius: 6,
+  navButtonRight: {
+    right: 12,
   },
 });

@@ -1,8 +1,11 @@
 import React, {useState, useRef, useCallback} from 'react';
-import {View, FlatList, Dimensions} from 'react-native';
+import {View, FlatList, Dimensions, TouchableOpacity} from 'react-native';
+import {Icon} from '@ui-kitten/components';
 import {ShowMap} from './components/showMap';
-// import {styles} from './styles/index';
+import {styles} from './styles/index';
+
 const {width} = Dimensions.get('window');
+// height 不再需要在此文件中使用，已移至 styles/index.tsx
 interface StoryItem {
   id: number;
   img: any;
@@ -146,6 +149,26 @@ export const Map = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const flatListRef = useRef<FlatList>(null);
 
+  // 切换到上一个用户
+  const goToPrevious = useCallback(() => {
+    if (currentIndex > 0) {
+      flatListRef.current?.scrollToIndex({
+        index: currentIndex - 1,
+        animated: true,
+      });
+    }
+  }, [currentIndex]);
+
+  // 切换到下一个用户
+  const goToNext = useCallback(() => {
+    if (currentIndex < users.length - 1) {
+      flatListRef.current?.scrollToIndex({
+        index: currentIndex + 1,
+        animated: true,
+      });
+    }
+  }, [currentIndex]);
+
   const renderItem = ({item, index}: {item: User; index: number}) => {
     return (
       <View style={{flex: 1, width: width}}>
@@ -165,18 +188,47 @@ export const Map = () => {
   };
 
   return (
-    <View style={{flex: 1, width: width}}>
+    <View style={styles.container}>
       <FlatList
         ref={flatListRef}
         data={users}
         renderItem={renderItem}
         horizontal
         pagingEnabled
+        scrollEnabled={false}
         showsHorizontalScrollIndicator={false}
         onViewableItemsChanged={onViewableItemsChanged}
         viewabilityConfig={viewabilityConfig}
         keyExtractor={item => item.id}
       />
+
+      {/* 左右切换按钮 */}
+      {currentIndex > 0 && (
+        <TouchableOpacity
+          style={[styles.navButton, styles.navButtonLeft]}
+          onPress={goToPrevious}
+          activeOpacity={0.7}>
+          <Icon
+            name="chevron-left-outline"
+            width={28}
+            height={28}
+            fill="white"
+          />
+        </TouchableOpacity>
+      )}
+      {currentIndex < users.length - 1 && (
+        <TouchableOpacity
+          style={[styles.navButton, styles.navButtonRight]}
+          onPress={goToNext}
+          activeOpacity={0.7}>
+          <Icon
+            name="chevron-right-outline"
+            width={28}
+            height={28}
+            fill="white"
+          />
+        </TouchableOpacity>
+      )}
     </View>
   );
 };

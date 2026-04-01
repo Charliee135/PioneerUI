@@ -1,12 +1,6 @@
 import React from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
-  Text,
-  View,
-  Image,
-  TouchableOpacity,
-} from 'react-native';
+import {ScrollView, Text, View, Image, TouchableOpacity} from 'react-native';
+import {SafeAreaView} from 'react-native-safe-area-context';
 import {styles} from './styles/settingStyle';
 import {Divider, Icon} from '@ui-kitten/components';
 import {LastTrip} from './lastTrip';

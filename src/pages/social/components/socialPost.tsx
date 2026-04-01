@@ -7,14 +7,14 @@ import {
   SafeAreaView,
   ScrollView,
 } from 'react-native';
-import {styles} from './styles/socialPostStyle';
+import {styles} from '../styles/socialPostStyle';
 import {Avatar, Icon} from '@ui-kitten/components';
 
 const postData = [
   {
     id: 1,
-    coverImg: require('../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
-    avatar: require('../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
+    coverImg: require('../../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
+    avatar: require('../../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
     intro: '北京小众景点推荐第一弹',
     userName: 'Aaaa',
     time: '07-23',
@@ -23,7 +23,7 @@ const postData = [
   {
     id: 2,
     coverImg: 'https://scpic.chinaz.net/files/pic/pic9/201906/hpic1095.jpg',
-    avatar: require('../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
+    avatar: require('../../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
     intro: '北京小众景点推荐第一弹',
     userName: 'Aaaa',
     time: '07-23',
@@ -31,8 +31,8 @@ const postData = [
   },
   {
     id: 3,
-    coverImg: require('../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
-    avatar: require('../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
+    coverImg: require('../../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
+    avatar: require('../../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
     intro: '北京小众景点推荐第一弹',
     userName: 'Aaaa',
     time: '07-23',
@@ -40,8 +40,8 @@ const postData = [
   },
   {
     id: 4,
-    coverImg: require('../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
-    avatar: require('../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
+    coverImg: require('../../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
+    avatar: require('../../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
     intro: '北京小众景点推荐第一弹',
     userName: 'Aaaa',
     time: '07-23',
@@ -50,7 +50,7 @@ const postData = [
   {
     id: 5,
     coverImg: 'https://scpic.chinaz.net/files/pic/pic9/201906/hpic1095.jpg',
-    avatar: require('../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
+    avatar: require('../../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
     intro: '北京小众景点推荐第一弹',
     userName: 'Aaaa',
     time: '07-23',
@@ -59,7 +59,7 @@ const postData = [
   {
     id: 6,
     coverImg: 'https://scpic.chinaz.net/files/pic/pic9/201906/hpic1095.jpg',
-    avatar: require('../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
+    avatar: require('../../../../assets/Image/BgImg/WechatIMG3597.jpeg'),
     intro: '北京小众景点推荐第一弹',
     userName: 'Aaaa',
     time: '07-23',

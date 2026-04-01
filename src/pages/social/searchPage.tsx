@@ -4,11 +4,11 @@ import {
   View,
   Text,
   TouchableOpacity,
-  SafeAreaView,
   ScrollView,
   TextInput,
 } from 'react-native';
 import {styles} from './styles/socialHomeStyle';
+import {SafeAreaView} from 'react-native-safe-area-context';
 
 const guessData = [
   {

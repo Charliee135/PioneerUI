@@ -122,9 +122,7 @@ export const MapComponent: React.FC<MapComponentProps> = ({
           latitudeDelta: 40,
           longitudeDelta: 40,
         }}
-        // 设置地图的内边距，让可视区域集中在屏幕上半部分
-        // bottom: height * 0.45 对应 ShowMap 中被遮挡的高度
-        mapPadding={{top: 0, right: 0, bottom: height * 0.45, left: 0}}
+        // 分区布局后不再需要 mapPadding，地图容器有独立高度
         zoomEnabled={true}
         scrollEnabled={true}
         pitchEnabled={false}

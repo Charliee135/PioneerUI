@@ -1,5 +1,6 @@
 import React from 'react';
 import {Image, TouchableOpacity, View, StyleSheet, Text} from 'react-native';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
 import {
   ApplicationProvider,
   Icon,
@@ -23,7 +24,7 @@ import {Theme} from './src/pages/AI/theme';
 import {Detail} from './src/pages/AI/route-details/detail';
 // import {SpotsDetail} from './src/pages/AI/spotsDetail';
 import {Hotel} from './src/pages/hotel/hotel';
-import {Social} from './src/pages/social/socialPost';
+import {Social} from './src/pages/social/components/socialPost';
 import {HotelDetail} from './src/pages/hotel/hotelDetail';
 import {Home} from './src/pages/home/home';
 import {Person} from './src/pages/settings/person-setting';
@@ -31,9 +32,9 @@ import {StartingPoint} from './src/pages/AI/day-routes/components/starting-point
 import {Restaurant} from './src/pages/restaurant/restaurant';
 import {RestaurantDetail} from './src/pages/restaurant/restaurant-detail';
 import {Agenda} from './src/pages/AI/self-plan/agenda';
-import {PartnerPost} from './src/pages/social/partnerPost';
+import {PartnerPost} from './src/pages/social/index';
 import {Chat} from './src/pages/social/chat';
-import {SocialContent} from './src/pages/social/social';
+// import {SocialContent} from './src/pages/social/social';
 import {Likes} from './src/pages/social/backstage/likes';
 import {Comments} from './src/pages/social/backstage/comments';
 import {Subscriptions} from './src/pages/social/backstage/subscription';
@@ -42,7 +43,7 @@ import {PartnerChat} from './src/pages/social/partnerDetail/partnerChat';
 import {Map} from './src/pages/map/index';
 import {Spots} from './src/pages/AI/spots';
 import {DetailRoute} from './src/pages/detail-route/routes';
-import {SocialHome} from './src/pages/social/socialHome';
+import {SocialHome} from './src/pages/social/searchPage';
 import {Settings} from './src/pages/settings/setting';
 import {Account} from './src/pages/settings/Auxiliary settings/account';
 import {User_Preference} from './src/pages/settings/Auxiliary settings/preference';
@@ -64,63 +65,63 @@ const TopTab = createMaterialTopTabNavigator();
 
 const hotelIcon = require('./assets/Icon/tabbar/School.png');
 
-const TopTabBar = ({navigation, state}) => (
-  <TabBar
-    selectedIndex={state.index}
-    onSelect={index => {
-      if (state.routeNames[index] === 'Search') {
-        navigation.navigate('SocialHome');
-      } else {
-        navigation.navigate(state.routeNames[index]);
-      }
-    }}
-    style={{
-      backgroundColor: 'white',
-      height: 55,
-      alignItems: 'center',
-      justifyContent: 'center',
-      borderBottomWidth: 0.6,
-      borderBottomColor: '#cccccc',
-    }}
-    indicatorStyle={{height: 0}}>
-    <ITab title={() => <Text style={styles.topText}>Messages</Text>} />
-    <ITab title={() => <Text style={styles.topText}>Partner</Text>} />
-    <ITab
-      title={() => (
-        <Icon
-          name="search-outline"
-          width={25}
-          height={25}
-          fill="black"
-          style={{marginLeft: 20}}
-        />
-      )}
-    />
-  </TabBar>
-);
+// const TopTabBar = ({navigation, state}) => (
+//   <TabBar
+//     selectedIndex={state.index}
+//     onSelect={index => {
+//       if (state.routeNames[index] === 'Search') {
+//         navigation.navigate('SocialHome');
+//       } else {
+//         navigation.navigate(state.routeNames[index]);
+//       }
+//     }}
+//     style={{
+//       backgroundColor: 'white',
+//       height: 55,
+//       alignItems: 'center',
+//       justifyContent: 'center',
+//       borderBottomWidth: 0.6,
+//       borderBottomColor: '#cccccc',
+//     }}
+//     indicatorStyle={{height: 0}}>
+//     <ITab title={() => <Text style={styles.topText}>Messages</Text>} />
+//     <ITab title={() => <Text style={styles.topText}>Partner</Text>} />
+//     <ITab
+//       title={() => (
+//         <Icon
+//           name="search-outline"
+//           width={25}
+//           height={25}
+//           fill="black"
+//           style={{marginLeft: 20}}
+//         />
+//       )}
+//     />
+//   </TabBar>
+// );
 
-const EmptyComponent = () => {
-  return <View></View>;
-};
+// const EmptyComponent = () => {
+//   return <View></View>;
+// };
 
-export const TopTabNavigator = () => (
-  <TopTab.Navigator
-    initialRouteName="Partner"
-    tabBar={props => <TopTabBar {...props} />}>
-    <TopTab.Screen name="Chat" component={Chat} />
-    <TopTab.Screen name="Partner" component={PartnerPost} />
-    <TopTab.Screen
-      name="Search"
-      component={EmptyComponent}
-      listeners={({navigation}) => ({
-        tabPress: e => {
-          e.preventDefault();
-          navigation.navigate('SocialHome');
-        },
-      })}
-    />
-  </TopTab.Navigator>
-);
+// export const TopTabNavigator = () => (
+//   <TopTab.Navigator
+//     initialRouteName="Partner"
+//     tabBar={props => <TopTabBar {...props} />}>
+//     <TopTab.Screen name="Chat" component={Chat} />
+//     <TopTab.Screen name="Partner" component={PartnerPost} />
+//     <TopTab.Screen
+//       name="Search"
+//       component={EmptyComponent}
+//       listeners={({navigation}) => ({
+//         tabPress: e => {
+//           e.preventDefault();
+//           navigation.navigate('SocialHome');
+//         },
+//       })}
+//     />
+//   </TopTab.Navigator>
+// );
 
 const TabNavigator = ({navigation}) => (
   <Tab.Navigator
@@ -194,6 +195,17 @@ const TabNavigator = ({navigation}) => (
     />
     <Tab.Screen
       name="social"
+      component={PartnerPost}
+      options={{
+        tabBarIcon: ({focused}) => (
+          <Image source={hotelIcon} style={{width: 30, height: 30}} />
+        ),
+        tabBarLabel: 'Social',
+      }}
+    />
+    {/* 暂时注释掉 SocialContent，后续可以恢复
+    <Tab.Screen
+      name="social"
       component={SocialContent}
       options={{
         tabBarIcon: ({focused}) => (
@@ -202,6 +214,7 @@ const TabNavigator = ({navigation}) => (
         tabBarLabel: 'Social',
       }}
     />
+    */}
     <Tab.Screen
       name="setting"
       component={Person}
@@ -217,11 +230,12 @@ const TabNavigator = ({navigation}) => (
 
 const App = () => (
   <GestureHandlerRootView style={{flex: 1}}>
-    <Provider store={store}>
-      <NavigationContainer>
-        <IconRegistry icons={EvaIconsPack} />
-        <ApplicationProvider {...eva} theme={material.light}>
-          <Stack.Navigator initialRouteName="TabNavigator">
+    <SafeAreaProvider>
+      <Provider store={store}>
+        <NavigationContainer>
+          <IconRegistry icons={EvaIconsPack} />
+          <ApplicationProvider {...eva} theme={material.light}>
+            <Stack.Navigator initialRouteName="TabNavigator">
             <Stack.Screen
               name="main"
               component={AI}
@@ -362,15 +376,18 @@ const App = () => (
               component={TabNavigator}
               options={{headerShown: false}}
             />
+            {/* 暂时注释掉 TopTabNavigator，后续可以恢复
             <Stack.Screen
               name="TopTabNavigator"
               component={TopTabNavigator}
               options={{headerShown: false}}
             />
-          </Stack.Navigator>
-        </ApplicationProvider>
-      </NavigationContainer>
-    </Provider>
+            */}
+            </Stack.Navigator>
+          </ApplicationProvider>
+        </NavigationContainer>
+      </Provider>
+    </SafeAreaProvider>
   </GestureHandlerRootView>
 );
 
