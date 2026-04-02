@@ -28,8 +28,8 @@ export const colors = {
 };
 
 // 背景图原始高度和下拉最大高度
-export const HEADER_HEIGHT = SCREEN_HEIGHT * 0.42;
-export const HEADER_MAX_HEIGHT = SCREEN_HEIGHT * 0.7;
+export const HEADER_HEIGHT = SCREEN_HEIGHT * 0.5;
+export const HEADER_MAX_HEIGHT = SCREEN_HEIGHT * 0.96;
 export const HEADER_SCROLL_DISTANCE = HEADER_MAX_HEIGHT - HEADER_HEIGHT;
 
 export const styles = StyleSheet.create({
@@ -42,22 +42,15 @@ export const styles = StyleSheet.create({
     flex: 1,
   },
 
-  // ==================== 顶部背景图区域（支持视差滚动） ====================
-  headerImageContainer: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
+  // ==================== 顶部封面区域 ====================
+  heroSection: {
+    height: HEADER_HEIGHT,
     overflow: 'hidden',
     backgroundColor: colors.primaryDark,
   },
-  headerImage: {
+  heroBackground: {
     width: '100%',
     height: '100%',
-    resizeMode: 'cover',
-  },
-  headerImageStyle: {
-    resizeMode: 'cover',
   },
   // 顶部渐变遮罩
   topGradient: {
@@ -73,12 +66,15 @@ export const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    height: 150,
+    height: 240,
+  },
+  gradientFill: {
+    flex: 1,
   },
   // 导航栏
   navBar: {
     position: 'absolute',
-    top: 50,
+    top: SCREEN_HEIGHT * 0.06,
     left: 0,
     right: 0,
     flexDirection: 'row',
@@ -118,22 +114,94 @@ export const styles = StyleSheet.create({
     color: colors.textSecondary,
     marginLeft: 6,
   },
+  headerBadgeRow: {
+    position: 'absolute',
+    left: 16,
+    right: 16,
+    bottom: 170,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+  },
+  headerBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 18,
+    backgroundColor: 'rgba(255,255,255,0.9)',
+  },
+  headerBadgeSoft: {
+    backgroundColor: 'rgba(219,234,254,0.92)',
+  },
+  headerBadgeText: {
+    marginLeft: 6,
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.textPrimary,
+  },
+  headerStoryCard: {
+    position: 'absolute',
+    left: 16,
+    right: 16,
+    bottom: 92,
+    paddingHorizontal: 16,
+    paddingVertical: 14,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255,255,255,0.18)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.24)',
+  },
+  headerStoryTitle: {
+    color: '#FFFFFF',
+    fontSize: 16,
+    fontWeight: '700',
+    marginBottom: 4,
+  },
+  headerStoryText: {
+    color: 'rgba(255,255,255,0.92)',
+    fontSize: 12,
+    lineHeight: 18,
+  },
+  collapseHint: {
+    alignSelf: 'center',
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 18,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 20,
+    backgroundColor: 'rgba(255,255,255,0.9)',
+  },
+  coverCollapseHint: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 36,
+    alignItems: 'center',
+  },
+  collapseHintText: {
+    marginLeft: 6,
+    color: colors.textSecondary,
+    fontSize: 12,
+    fontWeight: '600',
+  },
 
   // ==================== 滚动内容区域 ====================
   scrollContent: {
-    paddingTop: HEADER_HEIGHT,
+    paddingBottom: 120,
+  },
+  contentShell: {
+    marginHorizontal: 16,
+    marginTop: -52,
   },
 
   // ==================== 用户信息卡片 ====================
-  userCardContainer: {
-    marginTop: -50,
-    marginHorizontal: 16,
-    zIndex: 20,
-  },
   userCard: {
     backgroundColor: colors.cardBg,
     borderRadius: 28,
-    padding: 20,
+    paddingHorizontal: 20,
+    paddingBottom: 20,
     ...Platform.select({
       ios: {
         shadowColor: colors.primary,
@@ -178,7 +246,7 @@ export const styles = StyleSheet.create({
   // 头像区域
   avatarContainer: {
     alignItems: 'center',
-    marginTop: -55,
+    marginTop: -48,
     marginBottom: 12,
   },
   avatarWrapper: {
@@ -293,7 +361,6 @@ export const styles = StyleSheet.create({
   // ==================== Tab 栏 ====================
   tabContainer: {
     flexDirection: 'row',
-    marginHorizontal: 16,
     marginTop: 20,
     backgroundColor: colors.cardBg,
     borderRadius: 18,
@@ -341,9 +408,7 @@ export const styles = StyleSheet.create({
 
   // ==================== 内容区域 ====================
   contentContainer: {
-    paddingHorizontal: 16,
     paddingTop: 20,
-    paddingBottom: 120,
     minHeight: SCREEN_HEIGHT * 0.5,
   },
 
@@ -503,7 +568,7 @@ export const styles = StyleSheet.create({
       },
       android: {
         elevation: 4,
-      },
+  },
     }),
   },
   footprintImage: {
@@ -649,7 +714,7 @@ export const styles = StyleSheet.create({
       },
       android: {
         elevation: 12,
-      },
+  },
     }),
   },
   chatFabRipple: {

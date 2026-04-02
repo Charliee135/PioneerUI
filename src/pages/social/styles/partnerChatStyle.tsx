@@ -1,75 +1,411 @@
-import {StyleSheet, Dimensions} from 'react-native';
+import {Dimensions, Platform, StyleSheet} from 'react-native';
+import {colors} from './partnerDetailStyle';
 
-const {width, height} = Dimensions.get('window');
+const {width: SCREEN_WIDTH, height: SCREEN_HEIGHT} = Dimensions.get('window');
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: 'white',
+    backgroundColor: '#ffffff',
   },
-  headerWrapper: {
+  flex: {
+    flex: 1,
+  },
+  heroGradient: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
+  headerCard: {
+    marginHorizontal: 16,
+    marginTop: SCREEN_HEIGHT * 0.07,
+    marginBottom: 12,
+    padding: 16,
+    borderRadius: 26,
+    backgroundColor: 'rgba(255,255,255,0.95)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.7)',
     flexDirection: 'row',
-    justifyContent: 'space-between',
     alignItems: 'center',
-    backgroundColor: '#CEEFFF',
-    borderBottomLeftRadius: 10,
-    borderBottomRightRadius: 10,
-    height: 60,
+    ...Platform.select({
+      ios: {
+        shadowColor: colors.primaryDark,
+        shadowOffset: {width: 0, height: 10},
+        shadowOpacity: 0.12,
+        shadowRadius: 24,
+      },
+      android: {
+        elevation: 8,
+      },
+    }),
   },
-  leftContainer: {
+  backButton: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: colors.primaryLighter,
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  headerCenter: {
+    flex: 1,
     flexDirection: 'row',
+    alignItems: 'center',
     marginLeft: 12,
-    alignItems: 'center',
+    marginRight: 10,
   },
-  leftContent: {
-    marginLeft: 10,
+  avatarWrapper: {
+    position: 'relative',
+  },
+  avatar: {
+    width: 52,
+    height: 52,
+    borderRadius: 26,
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
+  },
+  onlineDot: {
+    position: 'absolute',
+    right: 1,
+    bottom: 1,
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    backgroundColor: '#22C55E',
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
+  },
+  headerInfo: {
+    flex: 1,
+    marginLeft: 12,
+  },
+  userNameRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   userName: {
-    color: 'black',
-    fontSize: 17,
+    fontSize: 18,
+    fontWeight: '700',
+    color: colors.textPrimary,
+  },
+  sourcePill: {
+    marginLeft: 8,
+    backgroundColor: colors.warm,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+    borderRadius: 999,
+  },
+  sourcePillText: {
+    fontSize: 11,
     fontWeight: '600',
+    color: colors.warmText,
   },
-  bottomWrapper: {
-    bottom: 0,
-    position: 'absolute',
-  },
-  bottomContainer: {
+  userSubline: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#CEEFFF',
-    padding: 6,
-    paddingVertical: 10,
+    marginTop: 6,
   },
-  input: {
-    width: width * 0.7,
-    backgroundColor: 'white',
+  userSublineText: {
+    marginLeft: 6,
+    color: colors.textSecondary,
+    fontSize: 12,
+    fontWeight: '500',
   },
-  messagesList: {
+  headerAction: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: colors.cardBg,
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  listContent: {
+    paddingHorizontal: 16,
+    paddingBottom: 12,
+  },
+  introCard: {
+    borderRadius: 24,
+    padding: 18,
+    backgroundColor: colors.cardBg,
+    marginBottom: 12,
+    ...Platform.select({
+      ios: {
+        shadowColor: '#000',
+        shadowOffset: {width: 0, height: 4},
+        shadowOpacity: 0.08,
+        shadowRadius: 12,
+      },
+      android: {
+        elevation: 4,
+      },
+    }),
+  },
+  introTitle: {
+    fontSize: 18,
+    fontWeight: '700',
+    color: colors.textPrimary,
+    marginBottom: 6,
+  },
+  introText: {
+    fontSize: 13,
+    lineHeight: 21,
+    color: colors.textSecondary,
+  },
+  introBadges: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 10,
+    marginTop: 14,
+  },
+  introBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: 18,
+    backgroundColor: colors.primaryLighter,
+  },
+  introBadgeWarm: {
+    backgroundColor: colors.warm,
+  },
+  introBadgeText: {
+    marginLeft: 6,
+    fontSize: 12,
+    fontWeight: '600',
+    color: colors.primary,
+  },
+  introBadgeTextWarm: {
+    color: colors.warmText,
+  },
+  contextCard: {
+    flexDirection: 'row',
+    borderRadius: 22,
+    padding: 16,
+    marginBottom: 14,
+    backgroundColor: colors.primaryLighter,
+  },
+  contextCardWarm: {
+    backgroundColor: colors.warm,
+  },
+  contextCardSoft: {
+    backgroundColor: colors.soft,
+  },
+  contextIconWrap: {
+    width: 42,
+    height: 42,
+    borderRadius: 16,
+    backgroundColor: 'rgba(255,255,255,0.75)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginRight: 12,
+  },
+  contextContent: {
     flex: 1,
-    padding: 10,
-    marginBottom: 60,
   },
-  messageContainer: {
-    maxWidth: '80%',
-    marginVertical: 5,
-    padding: 10,
-    borderRadius: 10,
+  contextTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+    color: colors.textPrimary,
   },
-  senderMessage: {
-    alignSelf: 'flex-end',
-    backgroundColor: '#3EA1FA',
+  contextSubtitle: {
+    marginTop: 4,
+    fontSize: 12,
+    lineHeight: 19,
+    color: colors.textSecondary,
   },
-  receiverMessage: {
+  contextTag: {
     alignSelf: 'flex-start',
-    backgroundColor: '#E5E5EA',
+    marginTop: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.72)',
   },
-  messageText: {
-    color: 'white',
-    fontSize: 16,
+  contextTagText: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: colors.textPrimary,
+  },
+  quickReplySection: {
+    marginBottom: 18,
+  },
+  quickReplyTitle: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: colors.textSecondary,
+    marginBottom: 10,
+    marginLeft: 2,
+  },
+  quickReplyChip: {
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+    borderRadius: 18,
+    backgroundColor: colors.cardBg,
+    marginRight: 10,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  quickReplyChipText: {
+    fontSize: 12,
+    color: colors.textPrimary,
+    fontWeight: '500',
+  },
+  timeDivider: {
+    alignSelf: 'center',
+    backgroundColor: 'rgba(255,255,255,0.92)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 999,
+    marginVertical: 10,
+  },
+  timeDividerText: {
+    fontSize: 11,
+    color: colors.textSecondary,
+    fontWeight: '600',
+  },
+  messageRow: {
+    marginBottom: 12,
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+  },
+  peerRow: {
+    justifyContent: 'flex-start',
+  },
+  selfRow: {
+    justifyContent: 'flex-end',
+  },
+  messageAvatar: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    marginRight: 8,
+  },
+  bubbleColumn: {
+    maxWidth: SCREEN_WIDTH * 0.7,
+  },
+  bubble: {
+    borderRadius: 22,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  peerBubble: {
+    backgroundColor: '#F1F3F5',
+    borderBottomLeftRadius: 8,
+  },
+  selfBubble: {
+    backgroundColor: colors.primary,
+    borderBottomRightRadius: 8,
+  },
+  peerMessageText: {
+    fontSize: 15,
+    lineHeight: 22,
+    color: colors.textPrimary,
+  },
+  selfMessageText: {
+    fontSize: 15,
+    lineHeight: 22,
+    color: '#FFFFFF',
+  },
+  bubbleMeta: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginTop: 6,
+  },
+  selfBubbleMeta: {
+    justifyContent: 'flex-end',
   },
   messageTime: {
-    color: 'rgba(255, 255, 255, 0.7)',
-    fontSize: 12,
-    marginTop: 5,
+    fontSize: 11,
+    color: colors.textLight,
+  },
+  selfMessageTime: {
+    color: 'rgba(255,255,255,0.78)',
+  },
+  messageStatus: {
+    fontSize: 11,
+    color: 'rgba(255,255,255,0.72)',
+    marginLeft: 6,
+  },
+  typingRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+    marginBottom: 12,
+  },
+  typingBubble: {
+    backgroundColor: '#F1F3F5',
+    borderRadius: 22,
+    borderBottomLeftRadius: 8,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  typingDots: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  typingDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: colors.primaryLight,
+  },
+  composerShell: {
+    marginTop: 'auto',
+    paddingHorizontal: 16,
+    paddingTop: 8,
+    paddingBottom: 16,
+    backgroundColor: '#FFFFFF',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: '#E5E7EB',
+  },
+  composerCard: {
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 0,
+    paddingVertical: 0,
+    flexDirection: 'row',
+    alignItems: 'flex-end',
+  },
+  composerToolButton: {
+    width: 38,
+    height: 38,
+    borderRadius: 19,
+    backgroundColor: colors.primaryLighter,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 2,
+  },
+  inputWrapper: {
+    flex: 1,
+    marginHorizontal: 10,
+    backgroundColor: '#F3F4F6',
+    borderRadius: 18,
+    paddingHorizontal: 14,
+    paddingTop: Platform.OS === 'ios' ? 11 : 8,
+    paddingBottom: Platform.OS === 'ios' ? 11 : 8,
+    minHeight: 44,
+    maxHeight: 110,
+  },
+  input: {
+    fontSize: 15,
+    color: colors.textPrimary,
+    padding: 0,
+  },
+  helperText: {
+    marginTop: 8,
+    marginLeft: 6,
+    fontSize: 11,
+    color: colors.textLight,
+  },
+  sendButton: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: '#D1D5DB',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
+  sendButtonDisabled: {
+    backgroundColor: '#E5E7EB',
   },
 });

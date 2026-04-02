@@ -39,7 +39,7 @@ import {Likes} from './src/pages/social/backstage/likes';
 import {Comments} from './src/pages/social/backstage/comments';
 import {Subscriptions} from './src/pages/social/backstage/subscription';
 import {PartnerDetail} from './src/pages/social/partnerDetail/partnerDetail';
-import {PartnerChat} from './src/pages/social/partnerDetail/partnerChat';
+import {PartnerChat} from './src/pages/social/partnerChat/partnerChat';
 import {Map} from './src/pages/map/index';
 import {Spots} from './src/pages/AI/spots';
 import {DetailRoute} from './src/pages/detail-route/routes';
