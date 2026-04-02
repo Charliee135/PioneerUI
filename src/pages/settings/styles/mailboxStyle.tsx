@@ -1,81 +1,47 @@
-import {StyleSheet, Dimensions} from 'react-native';
-
-const {width} = Dimensions.get('window');
+import {StyleSheet} from 'react-native';
+import {settingsTheme} from '../constants/theme';
 
 export const styles = StyleSheet.create({
-  container: {
-    flex: 1,
+  actionCard: {
+    alignItems: 'center',
+    borderRadius: settingsTheme.radius.lg,
+    borderWidth: 1,
+    borderColor: settingsTheme.colors.primarySoftBorder,
+    backgroundColor: settingsTheme.colors.surface,
+    padding: settingsTheme.spacing.xl,
   },
-  header: {
-    marginTop: 12,
+  connectButton: {
+    width: '100%',
+    minHeight: 56,
+    borderRadius: settingsTheme.radius.md,
+    backgroundColor: settingsTheme.colors.surfaceSecondary,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    position: 'relative',
   },
-  backButton: {
-    position: 'absolute',
-    left: 12,
+  connectButtonText: {
+    marginLeft: 8,
+    color: settingsTheme.colors.textPrimary,
+    fontSize: 15,
+    fontWeight: '700',
   },
-  headerText: {
-    color: 'black',
-    textAlign: 'center',
-    fontSize: 18,
-    fontWeight: '500',
+  proBadge: {
+    marginLeft: settingsTheme.spacing.sm,
+    borderRadius: settingsTheme.radius.pill,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    backgroundColor: '#FFA726',
   },
-  body: {
-    marginTop: 15,
-    padding: 20,
+  proBadgeText: {
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: '700',
   },
-  title: {
-    color: 'black',
-    fontSize: 22,
+  privacyLink: {
+    marginTop: settingsTheme.spacing.md,
+    color: settingsTheme.colors.primary,
+    fontSize: 13,
     fontWeight: '600',
-  },
-  context: {
-    fontSize: 15,
-    textAlign: 'justify',
-    marginTop: 10,
-    color: 'black',
-    lineHeight: 22,
-  },
-  proContainer: {
-    width: 30,
-    height: 20,
-    borderRadius: 6,
-    backgroundColor: 'orange',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginLeft: 10,
-  },
-  proText: {
-    fontSize: 12,
-    color: 'white',
-    fontWeight: '500',
-  },
-  emailContainer: {
-    flexDirection: 'row',
-    width: width * 0.8,
-    borderWidth: 0.7,
-    borderRadius: 10,
-    height: 40,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  emailText: {
-    color: 'black',
-    fontWeight: '500',
-    fontSize: 15,
-  },
-  icon: {
-    marginRight: 10,
-  },
-  privacy: {
-    color: '#3EA1FA',
     textDecorationLine: 'underline',
-    marginTop: 10,
-  },
-  foot: {
-    padding: 20,
   },
 });

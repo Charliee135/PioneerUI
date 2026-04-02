@@ -1,0 +1,122 @@
+import {StyleSheet} from 'react-native';
+import {settingsTheme} from '../constants/theme';
+
+export const styles = StyleSheet.create({
+  card: {
+    borderRadius: settingsTheme.radius.lg,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: settingsTheme.colors.primarySoftBorder,
+    backgroundColor: '#FDFEFF',
+    padding: settingsTheme.spacing.xl,
+    marginBottom: settingsTheme.spacing.lg,
+  },
+  glowPrimary: {
+    position: 'absolute',
+    top: -34,
+    right: -18,
+    width: 140,
+    height: 140,
+    borderRadius: 70,
+    backgroundColor: 'rgba(47, 107, 255, 0.10)',
+  },
+  glowWarm: {
+    position: 'absolute',
+    bottom: -26,
+    left: -20,
+    width: 110,
+    height: 110,
+    borderRadius: 55,
+    backgroundColor: 'rgba(244, 178, 102, 0.16)',
+  },
+  topRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  userRow: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingRight: settingsTheme.spacing.sm,
+  },
+  avatar: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    borderWidth: 3,
+    borderColor: 'rgba(255,255,255,0.92)',
+  },
+  userInfo: {
+    flex: 1,
+    marginLeft: settingsTheme.spacing.md,
+  },
+  name: {
+    color: settingsTheme.colors.textPrimary,
+    fontSize: 22,
+    fontWeight: '700',
+  },
+  email: {
+    marginTop: 4,
+    color: settingsTheme.colors.textSecondary,
+    fontSize: 13,
+  },
+  moreButton: {
+    width: 40,
+    height: 40,
+    borderRadius: settingsTheme.radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: settingsTheme.colors.surface,
+    borderWidth: 1,
+    borderColor: settingsTheme.colors.primarySoftBorder,
+  },
+  journeyBadge: {
+    alignSelf: 'flex-start',
+    marginTop: settingsTheme.spacing.lg,
+    borderRadius: settingsTheme.radius.pill,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    backgroundColor: settingsTheme.colors.warmSoft,
+  },
+  journeyBadgeText: {
+    color: settingsTheme.colors.warmText,
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  headline: {
+    marginTop: settingsTheme.spacing.sm,
+    color: settingsTheme.colors.textPrimary,
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  description: {
+    marginTop: settingsTheme.spacing.xs,
+    color: settingsTheme.colors.textSecondary,
+    fontSize: 14,
+    lineHeight: 20,
+  },
+  statsRow: {
+    flexDirection: 'row',
+    marginTop: settingsTheme.spacing.lg,
+    backgroundColor: '#FFFFFF',
+    borderRadius: settingsTheme.radius.md,
+    borderWidth: 1,
+    borderColor: '#EFF3FA',
+    paddingVertical: settingsTheme.spacing.md,
+  },
+  statItem: {
+    flex: 1,
+    alignItems: 'center',
+  },
+  statValue: {
+    color: settingsTheme.colors.primary,
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  statLabel: {
+    marginTop: 4,
+    color: settingsTheme.colors.textSecondary,
+    fontSize: 12,
+  },
+});

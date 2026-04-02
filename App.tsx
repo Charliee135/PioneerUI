@@ -27,7 +27,6 @@ import {Hotel} from './src/pages/hotel/hotel';
 import {Social} from './src/pages/social/components/socialPost';
 import {HotelDetail} from './src/pages/hotel/hotelDetail';
 import {Home} from './src/pages/home/home';
-import {Person} from './src/pages/settings/person-setting';
 import {StartingPoint} from './src/pages/AI/day-routes/components/starting-point';
 import {Restaurant} from './src/pages/restaurant/restaurant';
 import {RestaurantDetail} from './src/pages/restaurant/restaurant-detail';
@@ -44,12 +43,15 @@ import {Map} from './src/pages/map/index';
 import {Spots} from './src/pages/AI/spots';
 import {DetailRoute} from './src/pages/detail-route/routes';
 import {SocialHome} from './src/pages/social/searchPage';
-import {Settings} from './src/pages/settings/setting';
-import {Account} from './src/pages/settings/Auxiliary settings/account';
-import {User_Preference} from './src/pages/settings/Auxiliary settings/preference';
-import {Notifications} from './src/pages/settings/Auxiliary settings/notifications';
-import {Mailboxes} from './src/pages/settings/Auxiliary settings/mailbox';
-import {Password} from './src/pages/settings/Auxiliary settings/password';
+import {
+  Account,
+  Mailboxes,
+  Notifications,
+  Password,
+  Person,
+  Settings,
+  User_Preference,
+} from './src/pages/settings';
 import {Order_Page} from './src/pages/settings/orders/orderPage';
 
 // AMapSdk.init(
