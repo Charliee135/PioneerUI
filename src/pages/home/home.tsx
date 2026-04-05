@@ -232,7 +232,7 @@ const Advertise = ({item}) => {
 const MorePartnerCard = ({navigation}) => {
   return (
     <TouchableOpacity
-      onPress={() => navigation.navigate('Partner')}
+      onPress={() => navigation.navigate('social')}
       style={[
         styles.avatarContainer,
         {alignItems: 'center', justifyContent: 'center'},
