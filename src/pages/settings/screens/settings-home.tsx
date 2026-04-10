@@ -4,86 +4,88 @@ import {SettingsRow} from '../components/SettingsRow';
 import {SettingsScreenLayout} from '../components/SettingsScreenLayout';
 import {SettingsSection} from '../components/SettingsSection';
 import {styles} from '../styles/settingsHomeStyle';
-
-const mainSettings = [
-  {
-    icon: 'person-outline',
-    label: 'Account',
-    description: 'Manage password, phone number and connected services.',
-    route: 'Account',
-  },
-  {
-    icon: 'options-2-outline',
-    label: 'User preferences',
-    description: 'Language, date, distance and time formats.',
-    route: 'Preferences',
-  },
-  {
-    icon: 'bell-outline',
-    label: 'Notifications',
-    description: 'Fine tune alerts, mentions and recommendation messages.',
-    route: 'Notifications',
-  },
-  {
-    icon: 'email-outline',
-    label: 'Linked mailboxes',
-    description: 'Connect email to sync travel reservations automatically.',
-    route: 'Mailboxes',
-  },
-];
-
-const supportSettings = [
-  {
-    icon: 'question-mark-circle-outline',
-    label: 'Help center',
-    description: 'Find answers and get support for common account questions.',
-    value: 'Soon',
-  },
-  {
-    icon: 'info-outline',
-    label: 'About Pioneer',
-    description: 'Version details, privacy terms and product information.',
-    value: 'v1.0',
-  },
-];
+import {useTranslation} from '../../../i18n';
 
 export const Settings = ({navigation}): React.ReactElement => {
+  const {t} = useTranslation();
+
+  const mainSettings = [
+    {
+      icon: 'person-outline',
+      label: t('settings.home.items.account.label'),
+      description: t('settings.home.items.account.description'),
+      route: 'Account',
+    },
+    {
+      icon: 'options-2-outline',
+      label: t('settings.home.items.preferences.label'),
+      description: t('settings.home.items.preferences.description'),
+      route: 'Preferences',
+    },
+    {
+      icon: 'bell-outline',
+      label: t('settings.home.items.notifications.label'),
+      description: t('settings.home.items.notifications.description'),
+      route: 'Notifications',
+    },
+    {
+      icon: 'email-outline',
+      label: t('settings.home.items.mailboxes.label'),
+      description: t('settings.home.items.mailboxes.description'),
+      route: 'Mailboxes',
+    },
+  ];
+
+  const supportSettings = [
+    {
+      icon: 'question-mark-circle-outline',
+      label: t('settings.home.items.helpCenter.label'),
+      description: t('settings.home.items.helpCenter.description'),
+      value: t('settings.home.items.helpCenter.value'),
+    },
+    {
+      icon: 'info-outline',
+      label: t('settings.home.items.about.label'),
+      description: t('settings.home.items.about.description'),
+      value: t('settings.home.items.about.value'),
+    },
+  ];
+
   return (
     <SettingsScreenLayout
       navigation={navigation}
-      title="Settings"
-      subtitle="Control your account experience">
+      title={t('settings.home.title')}
+      subtitle={t('settings.home.subtitle')}>
       <View style={styles.heroCard}>
         <View style={styles.heroBadge}>
-          <Text style={styles.heroBadgeText}>Cozy settings</Text>
+          <Text style={styles.heroBadgeText}>{t('settings.home.heroBadgeText')}</Text>
         </View>
-        <Text style={styles.heroTitle}>A softer space for your account</Text>
+        <Text style={styles.heroTitle}>{t('settings.home.heroTitle')}</Text>
         <Text style={styles.heroDescription}>
-          Keep everything organized, but with a warmer and more personal mood
-          inspired by the calm travel feel of your route pages.
+          {t('settings.home.heroDescription')}
         </Text>
 
         <View style={styles.heroTags}>
           <View style={[styles.heroTag, styles.heroTagWarm]}>
             <Text style={[styles.heroTagText, styles.heroTagWarmText]}>
-              Personal
+              {t('settings.home.heroTags.personal')}
             </Text>
           </View>
           <View style={styles.heroTag}>
-            <Text style={styles.heroTagText}>Light blue</Text>
+            <Text style={styles.heroTagText}>{t('settings.home.heroTags.lightBlue')}</Text>
           </View>
           <View style={styles.heroTag}>
-            <Text style={styles.heroTagText}>Gentle</Text>
+            <Text style={styles.heroTagText}>{t('settings.home.heroTags.gentle')}</Text>
           </View>
         </View>
       </View>
 
       <SettingsSection
-        title="Personal setup"
-        description="Core settings for account, preferences and notifications.">
+        title={t('settings.home.personalSetupTitle')}
+        description={t('settings.home.personalSetupDescription')}>
         {mainSettings.map((item, index) => (
           <SettingsRow
-            key={item.label}
+            key={item.route}
             icon={item.icon}
             label={item.label}
             description={item.description}
@@ -94,8 +96,8 @@ export const Settings = ({navigation}): React.ReactElement => {
       </SettingsSection>
 
       <SettingsSection
-        title="Support"
-        description="Helpful information and product details.">
+        title={t('settings.home.supportTitle')}
+        description={t('settings.home.supportDescription')}>
         {supportSettings.map((item, index) => (
           <SettingsRow
             key={item.label}
@@ -111,10 +113,12 @@ export const Settings = ({navigation}): React.ReactElement => {
 
       <View style={styles.footerActions}>
         <TouchableOpacity style={styles.secondaryButton}>
-          <Text style={styles.secondaryButtonText}>Switch account</Text>
+          <Text style={styles.secondaryButtonText}>
+            {t('settings.home.footer.switchAccount')}
+          </Text>
         </TouchableOpacity>
         <TouchableOpacity style={styles.primaryButton}>
-          <Text style={styles.primaryButtonText}>Log out</Text>
+          <Text style={styles.primaryButtonText}>{t('settings.home.footer.logout')}</Text>
         </TouchableOpacity>
       </View>
     </SettingsScreenLayout>

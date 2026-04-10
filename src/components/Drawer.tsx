@@ -14,10 +14,10 @@ const {width, height} = Dimensions.get('window');
 const data = [
   {
     title: 'Hotel',
-    icon: require('../assets/Icon/office-building.png'),
+    icon: require('../../assets/Icon/office-building.png'),
   },
-  {title: 'Restaurant', icon: require('../assets/Icon/Bowl.png')},
-  {title: 'Transportation', icon: require('../assets/Icon/Bicycle.png')},
+  {title: 'Restaurant', icon: require('../../assets/Icon/Bowl.png')},
+  {title: 'Transportation', icon: require('../../assets/Icon/Bicycle.png')},
 ];
 
 export const DrawerContainer = ({

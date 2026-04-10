@@ -4,7 +4,7 @@ import {settingsTheme} from '../constants/theme';
 export const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#F8FAFC',
+    backgroundColor: '#F3F8FF',
     // backgroundColor:'white'
   },
   contentContainer: {

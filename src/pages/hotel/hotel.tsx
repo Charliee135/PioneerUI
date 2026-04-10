@@ -11,10 +11,10 @@ import {
 } from 'react-native';
 import {styles} from './styles/hotelStyle';
 import {Icon} from '@ui-kitten/components';
-import {HotelSearch} from '../../../components/HotelSearch';
-import {HotelPeopleCount} from '../../../components/HotelPeopleCount';
-import {HotelCanlendar} from '../../../components/HotelCanlendar';
-import {HotelSearchInput} from '../../../components/HotelSearchInput';
+import {HotelSearch} from '../../components/HotelSearch';
+import {HotelPeopleCount} from '../../components/HotelPeopleCount';
+import {HotelCanlendar} from '../../components/HotelCanlendar';
+import {HotelSearchInput} from '../../components/HotelSearchInput';
 
 const data = [
   {

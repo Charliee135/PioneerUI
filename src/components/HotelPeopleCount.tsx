@@ -11,11 +11,11 @@ import {
 import {Count} from './Count';
 import {Icon} from '@ui-kitten/components';
 
-const children = require('../assets/Icon/bz-children-36-o.png');
-const student = require('../assets/Icon/bz-graduate-36-o.png');
-const old = require('../assets/Icon/bz-aged-36-o.png');
-const adult = require('../assets/Icon/bz-naturalperson-36-o.png');
-const bed = require('../assets/Icon/床.png');
+const children = require('../../assets/Icon/bz-children-36-o.png');
+const student = require('../../assets/Icon/bz-graduate-36-o.png');
+const old = require('../../assets/Icon/bz-aged-36-o.png');
+const adult = require('../../assets/Icon/bz-naturalperson-36-o.png');
+const bed = require('../../assets/Icon/床.png');
 
 const {width, height} = Dimensions.get('window');
 

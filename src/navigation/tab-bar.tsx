@@ -4,14 +4,21 @@ import {BottomTabBarProps} from '@react-navigation/bottom-tabs';
 import {Icon} from '@ui-kitten/components';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {TAB_ITEMS, TabRouteName} from './tab-config';
+import {
+  getTabBarContainerBottomPadding,
+  TAB_BAR_BASE_HEIGHT,
+} from './tab-bar-layout';
+import {settingsTheme} from '../pages/settings/constants/theme';
 
 const colors = {
-  background: '#FFFFFF',
-  shadow: '#0F172A',
-  primary: '#2563EB',
-  primarySoft: '#DBEAFE',
-  inactive: '#94A3B8',
-  text: '#0F172A',
+  background: '#FFFDFC',
+  surface: settingsTheme.colors.surface,
+  border: '#D9E8FB',
+  shadow: '#8DB9F2',
+  primary: '#8DB9F2',
+  primarySoft: '#EEF6FF',
+  inactive: '#B5C2D3',
+  text: '#4D6685',
 };
 
 const FloatingTabBar = ({
@@ -43,8 +50,14 @@ const FloatingTabBar = ({
 
   return (
     <View pointerEvents="box-none" style={styles.wrapper}>
-      {/* 用独立容器把底栏整体抬离屏幕底部，形成悬浮卡片感。 */}
-      <View style={[styles.container, {marginBottom: Math.max(insets.bottom, 10)}]}>
+      {/* 贴底布局只保留顶部圆角，让底栏更像页面自然延伸出来的一部分。 */}
+      <View
+        style={[
+          styles.container,
+          {paddingBottom: getTabBarContainerBottomPadding(insets.bottom)},
+        ]}>
+        {/* 单独绘制顶部描边层，让分界线能够贴合两侧圆角。 */}
+        <View pointerEvents="none" style={styles.topBorderArc} />
         {TAB_ITEMS.map((item, index) => {
           const isFocused = state.index === index;
           const descriptor = descriptors[state.routes[index].key];
@@ -108,37 +121,50 @@ const styles = StyleSheet.create({
     left: 0,
     right: 0,
     bottom: 0,
-    alignItems: 'center',
   },
   container: {
+    position: 'relative',
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
-    width: '92%',
-    minHeight: 78,
-    paddingHorizontal: 18,
-    paddingTop: 14,
-    paddingBottom: 14,
+    width: '100%',
+    minHeight: TAB_BAR_BASE_HEIGHT,
+    paddingHorizontal: 16,
+    paddingTop: 6,
     backgroundColor: colors.background,
-    borderRadius: 28,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
+    overflow: 'hidden',
     shadowColor: colors.shadow,
     shadowOpacity: 0.12,
-    shadowRadius: 20,
+    shadowRadius: 16,
     shadowOffset: {
       width: 0,
-      height: 10,
+      height: -4,
     },
-    elevation: 12,
+    elevation: 18,
+  },
+  topBorderArc: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 28,
+    borderTopWidth: 1.5,
+    borderColor: colors.border,
+    borderTopLeftRadius: 28,
+    borderTopRightRadius: 28,
   },
   tabButton: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingTop: 2,
   },
   iconBadge: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'transparent',
@@ -147,8 +173,8 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primarySoft,
   },
   label: {
-    marginTop: 6,
-    fontSize: 11,
+    marginTop: 4,
+    fontSize: 10,
     fontWeight: '600',
     color: colors.inactive,
   },
@@ -160,19 +186,21 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   fabButton: {
-    marginTop: -34,
-    width: 62,
-    height: 62,
-    borderRadius: 31,
+    marginTop: -18,
+    width: 56,
+    height: 56,
+    borderRadius: 28,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.primary,
+    borderWidth: 5,
+    borderColor: colors.surface,
     shadowColor: colors.primary,
-    shadowOpacity: 0.28,
-    shadowRadius: 18,
+    shadowOpacity: 0.24,
+    shadowRadius: 14,
     shadowOffset: {
       width: 0,
-      height: 10,
+      height: 6,
     },
     elevation: 14,
   },

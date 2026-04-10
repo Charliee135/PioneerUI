@@ -21,16 +21,16 @@ import {
   Platform,
 } from 'react-native';
 import {useSelector, useDispatch} from 'react-redux';
-import {PeopleRootState} from '../src/store/type/peopleCountState';
-import {DateRangeRootState} from '../src/store/type/dateState';
-import {BudgetRootState} from '../src/store/type/budgetState';
-import {setCurrency, setBudget} from '../src/store/components/budgetSlice';
+import {PeopleRootState} from '../store/type/peopleCountState';
+import {DateRangeRootState} from '../store/type/dateState';
+import {BudgetRootState} from '../store/type/budgetState';
+import {setCurrency, setBudget} from '../store/components/budgetSlice';
 
-const walletIcon = require('../assets/Icon/Wallet.png');
-const moneyIcon = require('../assets/Icon/钱.png');
-const eatIcon = require('../assets/Icon/Bowl.png');
-const ticketIcon = require('../assets/Icon/票据.png');
-const hotelIcon = require('../assets/Icon/酒店.png');
+const walletIcon = require('../../assets/Icon/Wallet.png');
+const moneyIcon = require('../../assets/Icon/钱.png');
+const eatIcon = require('../../assets/Icon/Bowl.png');
+const ticketIcon = require('../../assets/Icon/票据.png');
+const hotelIcon = require('../../assets/Icon/酒店.png');
 const {width, height} = Dimensions.get('window');
 
 // 弹窗高度为屏幕高度的65%

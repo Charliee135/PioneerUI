@@ -6,6 +6,7 @@ import selectedItemsReducer from './components/dayItemSlice';
 import budgetReducer from './components/budgetSlice';
 import startingPointReducer from './components/startingPointSlice';
 import planLocationReducer from './components/planLocationSlice';
+import languageReducer from './components/languageSlice';
 
 const store = configureStore({
   reducer: {
@@ -16,6 +17,7 @@ const store = configureStore({
     budget: budgetReducer,
     startingPoint: startingPointReducer,
     planLocation: planLocationReducer,
+    language: languageReducer,
   },
 });
 

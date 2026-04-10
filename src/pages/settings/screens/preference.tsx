@@ -1,16 +1,14 @@
 import React from 'react';
 import {Text, View} from 'react-native';
 import {Radio, RadioGroup} from '@ui-kitten/components';
+import {useDispatch} from 'react-redux';
+import {persistLanguage, useTranslation} from '../../../i18n';
+import {setLanguage} from '../../../store/components/languageSlice';
+import type {AppLanguage} from '../../../store/type/languageState';
 import {SettingsRow} from '../components/SettingsRow';
 import {SettingsScreenLayout} from '../components/SettingsScreenLayout';
 import {SettingsSection} from '../components/SettingsSection';
 import {styles} from '../styles/preferenceStyle';
-
-const formatOptions = {
-  date: ['Month / Day (e.g. 3/21)', 'Day / Month (e.g. 21/3)'],
-  distance: ['Miles (e.g. 50 mi)', 'Kilometers (e.g. 80 km)'],
-  time: ['12-hour (e.g. 2:00 PM)', '24-hour (e.g. 14:00)'],
-};
 
 const RadioGroupBlock = ({
   title,
@@ -43,60 +41,91 @@ const RadioGroupBlock = ({
 };
 
 export const User_Preference = ({navigation}): React.ReactElement => {
-  // Each preference group keeps its own state so selections never bleed together.
+  const dispatch = useDispatch();
+  const {getList, language, t} = useTranslation();
+
+  const formatOptions = {
+    date: getList('settings.preference.dateFormat.options'),
+    distance: getList('settings.preference.distanceFormat.options'),
+    time: getList('settings.preference.timeFormat.options'),
+  };
+
+  const languageOptions: AppLanguage[] = ['en', 'zh-CN'];
+
+  // 每个偏好组都独立存状态，避免用户切一个选项时误影响到其它设置。
   const [dateFormatIndex, setDateFormatIndex] = React.useState(0);
   const [distanceFormatIndex, setDistanceFormatIndex] = React.useState(1);
   const [timeFormatIndex, setTimeFormatIndex] = React.useState(0);
 
+  const handleLanguageChange = async (index: number) => {
+    const nextLanguage = languageOptions[index];
+
+    if (!nextLanguage || nextLanguage === language) {
+      return;
+    }
+
+    dispatch(setLanguage(nextLanguage));
+    await persistLanguage(nextLanguage);
+  };
+
   return (
     <SettingsScreenLayout
       navigation={navigation}
-      title="User preferences"
-      subtitle="Regional and reading preferences"
-      heroTitle="A simpler personal setup"
-      heroDescription="Visual density, language and formatting controls are grouped into smaller cards so they are easier to scan and maintain.">
+      title={t('settings.preference.title')}
+      subtitle={t('settings.preference.subtitle')}
+      heroTitle={t('settings.preference.heroTitle')}
+      heroDescription={t('settings.preference.heroDescription')}>
       <SettingsSection
-        title="Display"
-        description="Quick controls for the way content appears across the app.">
+        title={t('settings.preference.displayTitle')}
+        description={t('settings.preference.displayDescription')}>
         <SettingsRow
           icon="globe-2-outline"
-          label="Language"
-          value="English"
-          description="App interface language currently used across your account."
+          label={t('settings.preference.language.label')}
+          value={t(`common.languages.${language}`)}
+          description={t('settings.preference.language.description')}
           showChevron={false}
         />
+        <View style={styles.divider} />
+        <RadioGroupBlock
+          title={t('settings.preference.language.selectorTitle')}
+          subtitle={t('settings.preference.language.selectorDescription')}
+          options={languageOptions.map(option => t(`common.languages.${option}`))}
+          selectedIndex={languageOptions.indexOf(language)}
+          onChange={handleLanguageChange}
+        />
+        <View style={styles.divider} />
         <SettingsRow
           icon="text-outline"
-          label="Font size"
-          value="Default"
-          description="Balanced sizing tuned for readability and compact screens."
+          label={t('settings.preference.fontSize.label')}
+          value={t('settings.preference.fontSize.value')}
+          description={t('settings.preference.fontSize.description')}
           showChevron={false}
           isLast
         />
       </SettingsSection>
 
       <SettingsSection
-        title="Formats"
-        description="Independent selectors make each preference explicit and easier to extend later.">
+        title={t('settings.preference.formatsTitle')}
+        description={t('settings.preference.formatsDescription')}>
         <RadioGroupBlock
-          title="Date format"
-          subtitle="Choose the default date display used in itinerary and booking views."
+          title={t('settings.preference.dateFormat.title')}
+          subtitle={t('settings.preference.dateFormat.subtitle')}
           options={formatOptions.date}
           selectedIndex={dateFormatIndex}
           onChange={setDateFormatIndex}
         />
         <View style={styles.divider} />
         <RadioGroupBlock
-          title="Distance format"
-          subtitle="Used when route distances and navigation estimates are shown."
+          title={t('settings.preference.distanceFormat.title')}
+          subtitle={t('settings.preference.distanceFormat.subtitle')}
           options={formatOptions.distance}
           selectedIndex={distanceFormatIndex}
           onChange={setDistanceFormatIndex}
         />
         <View style={styles.divider} />
         <RadioGroupBlock
-          title="Time format"
-          subtitle="Applies to event times, trip schedules and reminders."
+          title={t('settings.preference.timeFormat.title')}
+          subtitle={t('settings.preference.timeFormat.subtitle')}
           options={formatOptions.time}
           selectedIndex={timeFormatIndex}
           onChange={setTimeFormatIndex}

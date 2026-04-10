@@ -8,7 +8,7 @@ const colors = {
   primaryLight: '#93C5FD',
   primaryDark: '#1D4ED8',
   // background: '#FFFFFF',
-  background:'#F8FAFC',
+  background:'#F3F8FF',
   cardBg: '#FFFFFF',
   textPrimary: '#1F2937',
   textSecondary: '#6B7280',

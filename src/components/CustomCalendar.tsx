@@ -2,7 +2,7 @@ import React, {useMemo} from 'react';
 import {StyleSheet, View} from 'react-native';
 import {CalendarList, DateData} from 'react-native-calendars';
 import {useSelector} from 'react-redux';
-import {DateRangeRootState} from '../src/store/type/dateState';
+import {DateRangeRootState} from '../store/type/dateState';
 
 interface CustomCalendarProps {
   onSelect: (range: {startDate: Date; endDate: Date}) => void;

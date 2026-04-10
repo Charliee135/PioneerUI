@@ -1,6 +1,8 @@
 import React from 'react';
 import {View, Text, StyleSheet, TouchableOpacity} from 'react-native';
 import {Icon} from '@ui-kitten/components';
+import {useTranslation} from '../i18n';
+import {formatMonthDay} from '../utils/locale';
 
 export const HotelSearch = ({
   onPeopleCount,
@@ -9,10 +11,10 @@ export const HotelSearch = ({
   selectedRange,
   totalCount,
 }): React.ReactElement => {
+  const {language} = useTranslation();
+
   const formatDate = date => {
-    return date
-      ? date.toLocaleDateString('en-US', {month: 'numeric', day: 'numeric'})
-      : '—';
+    return date ? formatMonthDay(date, language) : '—';
   };
   return (
     <TouchableOpacity onPress={onSearch}>
